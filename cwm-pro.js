@@ -1,4 +1,4 @@
-/* CNCWoodMakerDXF — download packs.
+/* CNCWoodMakerDXF — download packs (currently FREE during the launch period, see LAUNCH_FREE).
    The preview is free. Each file download (one click on Download) uses 1 credit.
    Credits come from codes sold on Etsy (5 / 10 / 20 downloads) and are stored in this browser. */
 (function () {
@@ -17,20 +17,30 @@
   var K_CRED = 'cncwm_credits', K_USED = 'cncwm_codes_used';
   var FREE = /\.json$/i;          // saving a project stays free
   var GROUP_MS = 4000;            // files started within this time after one paid click count as one download
+  // LAUNCH PERIOD: downloads are free. Codes can still be added; credits are saved and not used until this is false.
+  var LAUNCH_FREE = true;
+  var SHOP = 'https://www.etsy.com/shop/CncWoodMakerDXF';
+  var K_DL = 'cncwm_free_downloads';
 
   var T = {
     en: { t: 'Download your files', p: 'The preview is free. Downloading the cutting files uses 1 download from a pack. Buy a pack on Etsy, then enter the code from the PDF.',
           left: 'Downloads left in this browser: ', buy: 'Get a pack on Etsy', pk: function (n) { return n + ' downloads'; }, best: 'best value',
           i: 'Code from the PDF', u: 'Add code and download', c: 'Close', e: 'This code is not valid. Check it and try again, or message me on Etsy.',
-          used: 'This code has already been added in this browser.', ok: function (n) { return n + ' downloads added. Thank you!'; }, toast: function (n) { return 'Downloaded · ' + n + ' left'; } },
+          used: 'This code has already been added in this browser.', ok: function (n) { return n + ' downloads added. Thank you!'; }, toast: function (n) { return 'Downloaded · ' + n + ' left'; },
+          st: 'Enjoying the generator?', sp: 'It\'s free during the launch period. If you\'d like to support my work, have a look at my Etsy shop or grab a download pack 💛 Pack downloads are saved in your browser and only count after the launch period.',
+          shop: 'Visit my Etsy shop', sup: 'Support my work', ci: 'Have a pack code? Enter it here', cu: 'Add code', later: 'Maybe later', ftoast: 'Downloaded · free during launch', saved: function (n) { return n + ' downloads saved for later. Thank you for your support!'; } },
     ro: { t: 'Descarcă fișierele', p: 'Previzualizarea este gratuită. Descărcarea fișierelor de tăiere folosește 1 descărcare dintr-un pachet. Cumpără un pachet pe Etsy și introdu codul din PDF.',
           left: 'Descărcări rămase în acest browser: ', buy: 'Cumpără un pachet pe Etsy', pk: function (n) { return n + ' descărcări'; }, best: 'cel mai avantajos',
           i: 'Codul din PDF', u: 'Adaugă codul și descarcă', c: 'Închide', e: 'Codul nu este valid. Verifică-l și încearcă din nou sau scrie-mi pe Etsy.',
-          used: 'Acest cod a fost deja adăugat în acest browser.', ok: function (n) { return 'Au fost adăugate ' + n + ' descărcări. Mulțumesc!'; }, toast: function (n) { return 'Descărcat · au rămas ' + n; } },
+          used: 'Acest cod a fost deja adăugat în acest browser.', ok: function (n) { return 'Au fost adăugate ' + n + ' descărcări. Mulțumesc!'; }, toast: function (n) { return 'Descărcat · au rămas ' + n; },
+          st: 'Îți place generatorul?', sp: 'Este gratuit în perioada de lansare. Dacă vrei să-mi susții munca, aruncă o privire în magazinul meu de pe Etsy sau ia un pachet de descărcări 💛 Descărcările din pachet se salvează în browser și se folosesc doar după perioada de lansare.',
+          shop: 'Vezi magazinul meu de pe Etsy', sup: 'Susține-mi munca', ci: 'Ai un cod de pachet? Introdu-l aici', cu: 'Adaugă codul', later: 'Poate mai târziu', ftoast: 'Descărcat · gratuit în perioada de lansare', saved: function (n) { return n + ' descărcări salvate pentru mai târziu. Mulțumesc pentru susținere!'; } },
     ru: { t: 'Скачать файлы', p: 'Предпросмотр бесплатный. Скачивание файлов для резки использует 1 скачивание из пакета. Купите пакет на Etsy и введите код из PDF.',
           left: 'Осталось скачиваний в этом браузере: ', buy: 'Купить пакет на Etsy', pk: function (n) { return n + ' скачиваний'; }, best: 'выгоднее всего',
           i: 'Код из PDF', u: 'Добавить код и скачать', c: 'Закрыть', e: 'Код недействителен. Проверьте его и попробуйте ещё раз или напишите мне на Etsy.',
-          used: 'Этот код уже добавлен в этом браузере.', ok: function (n) { return 'Добавлено скачиваний: ' + n + '. Спасибо!'; }, toast: function (n) { return 'Скачано · осталось ' + n; } }
+          used: 'Этот код уже добавлен в этом браузере.', ok: function (n) { return 'Добавлено скачиваний: ' + n + '. Спасибо!'; }, toast: function (n) { return 'Скачано · осталось ' + n; },
+          st: 'Нравится генератор?', sp: 'Во время запуска он бесплатный. Если хотите поддержать мою работу, загляните в мой магазин на Etsy или возьмите пакет скачиваний 💛 Скачивания из пакета сохраняются в браузере и расходуются только после окончания периода запуска.',
+          shop: 'Мой магазин на Etsy', sup: 'Поддержать меня', ci: 'Есть код пакета? Введите его здесь', cu: 'Добавить код', later: 'Может быть позже', ftoast: 'Скачано · бесплатно во время запуска', saved: function (n) { return 'Сохранено скачиваний на потом: ' + n + '. Спасибо за поддержку!'; } }
   };
   function lang() { var l; try { l = localStorage.getItem('cncwm_lang'); } catch (e) {} return T[l] ? l : 'en'; }
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -54,6 +64,13 @@
     return false;
   }
   function decide() {
+    if (LAUNCH_FREE) {
+      openUntil = Date.now() + GROUP_MS; flush();
+      var n = (parseInt(get(K_DL, 0), 10) || 0) + 1; set(K_DL, n);
+      toast(T[lang()].ftoast);
+      if (n % 3 === 1) setTimeout(function () { show(true); }, 1800);   // 1st, 4th, 7th… download
+      return;
+    }
     if (credits() > 0) { spend(); flush(); } else show();
   }
   function spend() {
@@ -88,23 +105,29 @@
     addCss(); var d = document.createElement('div'); d.className = 'cwm-toast'; d.setAttribute('data-notr', ''); d.textContent = s;
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3500);
   }
-  function show() {
+  function show(support) {
     if (document.querySelector('.cwm-pro-bg')) return;
     var s = T[lang()]; addCss();
     var bg = document.createElement('div'); bg.className = 'cwm-pro-bg'; bg.setAttribute('data-notr', '');
     bg.innerHTML = '<div class="cwm-pro" role="dialog" aria-modal="true"><h3></h3><p class="intro"></p><p class="left"></p><p class="buy" style="margin-bottom:6px;font-weight:600"></p><div class="packs"></div>' +
       '<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row"><button class="x" type="button"></button><button class="go" type="button"></button></div><p class="msg"></p></div>';
-    bg.querySelector('h3').textContent = s.t; bg.querySelector('.intro').textContent = s.p;
+    bg.querySelector('h3').textContent = support ? s.st : s.t; bg.querySelector('.intro').textContent = support ? s.sp : s.p;
     bg.querySelector('.left').textContent = s.left + credits(); bg.querySelector('.buy').textContent = s.buy + ':';
     var packs = bg.querySelector('.packs');
+    if (support) {
+      bg.querySelector('.left').remove(); bg.querySelector('.buy').textContent = s.sup + ':';
+      var sh = document.createElement('a'); sh.href = SHOP; sh.target = '_blank'; sh.rel = 'noopener'; sh.className = 'best'; sh.textContent = s.shop;
+      packs.appendChild(sh);
+    }
     PACKS.forEach(function (p) {
       var a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; if (p.best) a.className = 'best';
       a.textContent = s.pk(p.n); if (p.best) { var sm = document.createElement('small'); sm.textContent = s.best; a.appendChild(sm); }
       packs.appendChild(a);
     });
-    var inp = bg.querySelector('input'); inp.placeholder = s.i;
+    if (support) packs.querySelectorAll('a').forEach(function (a, i) { if (i > 0) a.className = ''; });
+    var inp = bg.querySelector('input'); inp.placeholder = support ? s.ci : s.i;
     var go = bg.querySelector('.go'), x = bg.querySelector('.x'), msg = bg.querySelector('.msg');
-    go.textContent = s.u; x.textContent = s.c;
+    go.textContent = support ? s.cu : s.u; x.textContent = support ? s.later : s.c;
     function close() { bg.remove(); pending = []; }
     x.onclick = close; bg.onclick = function (e) { if (e.target === bg) close(); };
     function tryCode() {
@@ -115,10 +138,12 @@
         var used = get(K_USED, []); if (!Array.isArray(used)) used = [];
         if (used.indexOf(h) >= 0) {
           msg.className = 'msg bad'; msg.textContent = s.used;
+          if (support) return;
           if (credits() > 0) setTimeout(function () { bg.remove(); spend(); flush(); }, 900);
           return;
         }
         used.push(h); set(K_USED, used); set(K_CRED, credits() + add);
+        if (support) { msg.className = 'msg good'; msg.textContent = s.saved(add); setTimeout(function () { bg.remove(); }, 2500); return; }
         msg.className = 'msg good'; msg.textContent = s.ok(add);
         setTimeout(function () { bg.remove(); spend(); flush(); }, 700);
       });
