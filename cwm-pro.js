@@ -1,5 +1,6 @@
-/* CNCWoodMakerDXF — download packs (currently FREE during the launch period, see LAUNCH_FREE).
-   The preview is free. Each file download (one click on Download) uses 1 credit.
+/* CNCWoodMakerDXF — download packs.
+   The preview is free. The first download each calendar month is free (per browser, see FREE_PER_MONTH).
+   After that, each file download (one click on Download) uses 1 credit.
    Credits come from codes sold on Etsy (5 / 10 / 20 downloads) and are stored in this browser. */
 (function () {
   'use strict';
@@ -17,25 +18,28 @@
   var K_CRED = 'cncwm_credits', K_USED = 'cncwm_codes_used';
   var FREE = /\.json$/i;          // saving a project stays free
   var GROUP_MS = 4000;            // files started within this time after one paid click count as one download
-  // LAUNCH PERIOD: downloads are free. Codes can still be added; credits are saved and not used until this is false.
-  var LAUNCH_FREE = true;
+  // LAUNCH PERIOD switch: true = all downloads free. Launch period ended 30 Nov 2026.
+  var LAUNCH_FREE = false;
+  // Free downloads per calendar month in each browser, before credits are needed (0 = none).
+  var FREE_PER_MONTH = 1;
+  var K_MONTH = 'cncwm_free_month';
   var SHOP = 'https://www.etsy.com/shop/CncWoodMakerDXF';
   var K_DL = 'cncwm_free_downloads';
 
   var T = {
-    en: { t: 'Download your files', p: 'The preview is free. Downloading the cutting files uses 1 download from a pack. Buy a pack on Etsy, then enter the code from the PDF.',
+    en: { t: 'Download your files', p: 'You have used your free download for this month. The preview stays free. Each next download uses 1 download from a pack: buy one on Etsy (5 for £1.99, 10 for £2.99, 20 for £3.99), then enter the code from the PDF.', mtoast: 'Downloaded · your free download this month',
           left: 'Downloads left in this browser: ', buy: 'Get a pack on Etsy', pk: function (n) { return n + ' downloads'; }, best: 'best value',
           i: 'Code from the PDF', u: 'Add code and download', c: 'Close', e: 'This code is not valid. Check it and try again, or message me on Etsy.',
           used: 'This code has already been added in this browser.', ok: function (n) { return n + ' downloads added. Thank you!'; }, toast: function (n) { return 'Downloaded · ' + n + ' left'; },
           st: 'Enjoying the generator?', sp: 'It\'s free during the launch period. If you\'d like to support my work, have a look at my Etsy shop or grab a download pack 💛 Pack downloads are saved in your browser and only count after the launch period.',
           shop: 'Visit my Etsy shop', sup: 'Support my work', ci: 'Have a pack code? Enter it here', cu: 'Add code', later: 'Maybe later', ftoast: 'Downloaded · free during launch', saved: function (n) { return n + ' downloads saved for later. Thank you for your support!'; } },
-    ro: { t: 'Descarcă fișierele', p: 'Previzualizarea este gratuită. Descărcarea fișierelor de tăiere folosește 1 descărcare dintr-un pachet. Cumpără un pachet pe Etsy și introdu codul din PDF.',
+    ro: { t: 'Descarcă fișierele', p: 'Ai folosit descărcarea gratuită din luna aceasta. Previzualizarea rămâne gratuită. Fiecare descărcare următoare folosește 1 descărcare dintr-un pachet: cumpără unul pe Etsy (5 pentru £1.99, 10 pentru £2.99, 20 pentru £3.99) și introdu codul din PDF.', mtoast: 'Descărcat · descărcarea gratuită din luna aceasta',
           left: 'Descărcări rămase în acest browser: ', buy: 'Cumpără un pachet pe Etsy', pk: function (n) { return n + ' descărcări'; }, best: 'cel mai avantajos',
           i: 'Codul din PDF', u: 'Adaugă codul și descarcă', c: 'Închide', e: 'Codul nu este valid. Verifică-l și încearcă din nou sau scrie-mi pe Etsy.',
           used: 'Acest cod a fost deja adăugat în acest browser.', ok: function (n) { return 'Au fost adăugate ' + n + ' descărcări. Mulțumesc!'; }, toast: function (n) { return 'Descărcat · au rămas ' + n; },
           st: 'Îți place generatorul?', sp: 'Este gratuit în perioada de lansare. Dacă vrei să-mi susții munca, aruncă o privire în magazinul meu de pe Etsy sau ia un pachet de descărcări 💛 Descărcările din pachet se salvează în browser și se folosesc doar după perioada de lansare.',
           shop: 'Vezi magazinul meu de pe Etsy', sup: 'Susține-mi munca', ci: 'Ai un cod de pachet? Introdu-l aici', cu: 'Adaugă codul', later: 'Poate mai târziu', ftoast: 'Descărcat · gratuit în perioada de lansare', saved: function (n) { return n + ' descărcări salvate pentru mai târziu. Mulțumesc pentru susținere!'; } },
-    ru: { t: 'Скачать файлы', p: 'Предпросмотр бесплатный. Скачивание файлов для резки использует 1 скачивание из пакета. Купите пакет на Etsy и введите код из PDF.',
+    ru: { t: 'Скачать файлы', p: 'Бесплатное скачивание в этом месяце уже использовано. Предпросмотр остаётся бесплатным. Каждое следующее скачивание использует 1 скачивание из пакета: купите пакет на Etsy (5 за £1.99, 10 за £2.99, 20 за £3.99) и введите код из PDF.', mtoast: 'Скачано · бесплатное скачивание этого месяца',
           left: 'Осталось скачиваний в этом браузере: ', buy: 'Купить пакет на Etsy', pk: function (n) { return n + ' скачиваний'; }, best: 'выгоднее всего',
           i: 'Код из PDF', u: 'Добавить код и скачать', c: 'Закрыть', e: 'Код недействителен. Проверьте его и попробуйте ещё раз или напишите мне на Etsy.',
           used: 'Этот код уже добавлен в этом браузере.', ok: function (n) { return 'Добавлено скачиваний: ' + n + '. Спасибо!'; }, toast: function (n) { return 'Скачано · осталось ' + n; },
@@ -71,7 +75,19 @@
       if (n % 3 === 1) setTimeout(function () { show(true); }, 1800);   // 1st, 4th, 7th… download
       return;
     }
+    if (freeLeft() > 0) { useFree(); flush(); return; }
     if (credits() > 0) { spend(); flush(); } else show();
+  }
+  function month() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
+  function freeLeft() {
+    var m = get(K_MONTH, null);
+    var used = (m && m.m === month()) ? (parseInt(m.n, 10) || 0) : 0;
+    return Math.max(0, FREE_PER_MONTH - used);
+  }
+  function useFree() {
+    var m = get(K_MONTH, null); var n = (m && m.m === month()) ? (parseInt(m.n, 10) || 0) : 0;
+    set(K_MONTH, { m: month(), n: n + 1 }); openUntil = Date.now() + GROUP_MS;
+    toast(T[lang()].mtoast);
   }
   function spend() {
     var c = credits() - 1; set(K_CRED, c); openUntil = Date.now() + GROUP_MS;

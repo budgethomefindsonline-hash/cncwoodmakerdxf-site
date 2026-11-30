@@ -248,9 +248,9 @@ footer a:hover{color:var(--gold)}
 <!-- GENERATORS -->
 <section id="generators" class="gen">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--gold)">Free during launch · No sign-up</span>
+    <span class="eyebrow" style="color:var(--gold)">Free 3D preview · 1 free download a month</span>
     <h2>Box generators</h2>
-    <p class="sub">Enter your bottle or box size and material thickness, preview it in 3D and download ready-to-cut files – <b>free during the launch period</b>. Want to support my work? Visit my <a href="https://www.etsy.com/shop/CncWoodMakerDXF" target="_blank" rel="noopener" style="text-decoration:underline">Etsy shop</a> or get an optional download pack: <a href="https://www.etsy.com/uk/listing/4626022777/5-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">5</a>, <a href="https://www.etsy.com/uk/listing/4626034100/10-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">10</a> or <a href="https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">20 downloads</a>. Everything runs in your browser.</p>
+    <p class="sub">Enter your bottle or box size and material thickness, preview it in 3D and download ready-to-cut files. <b>Your first download each month is free.</b> After that, get a download pack on Etsy: <a href="https://www.etsy.com/uk/listing/4626022777/5-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">5 for £1.99</a>, <a href="https://www.etsy.com/uk/listing/4626034100/10-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">10 for £2.99</a> or <a href="https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">20 for £3.99</a>. Everything runs in your browser.</p>
     <div class="coll" id="genGrid"></div>
   </div>
 </section>
@@ -362,7 +362,7 @@ footer a:hover{color:var(--gold)}
     <details><summary>Which lasers and software are supported?</summary><p>Any laser that reads DXF or SVG, whether diode, CO₂ or fibre. The files are prepared in LightBurn and also open in xTool Creative Space, Glowforge, Inkscape and LaserGRBL.</p></details>
     <details><summary>Do the files include laser settings?</summary><p>No. Power and speed depend on your machine and material, so always run a small test cut first.</p></details>
     <details><summary>Can I sell what I make?</summary><p>Yes, you can sell the physical items you cut from my files. Reselling or sharing the digital files themselves is not allowed.</p></details>
-    <details><summary>Are the generators free?</summary><p>Yes, during the launch period everything is free: design, 3D preview and downloading the cutting files, with no sign-up. If you would like to support my work, you can buy something from my Etsy shop or an optional download pack (5, 10 or 20 downloads). Pack downloads are saved in your browser and only count after the launch period ends.</p></details>
+    <details><summary>Are the generators free?</summary><p>The design and the 3D preview are free, with no sign-up, and your first download each month is free too. After that, each download uses 1 credit from a pack bought in my Etsy shop: 5 downloads for £1.99, 10 for £2.99 or 20 for £3.99. Credits are saved in your browser.</p></details>
   </div>
 </section>
 </main>
@@ -466,11 +466,11 @@ const badge=x=>x.tag?`<span class="badge ${x.red?'red':x.gold?'gold':''}">${x.ta
 
 const collCard=x=>`<article class="pcard"><div class="pimg">${badge(x)}${media(x)}</div>
  <div class="pbody"><h3>${x.n}</h3><p>${x.d}</p>
- <div class="prow"><span class="price">Free during launch</span><a class="btn btn-dark" href="bottle-box.html">Design it →</a></div></div></article>`;
+ <div class="prow"><span class="price">Free 3D preview</span><a class="btn btn-dark" href="bottle-box.html">Design it →</a></div></div></article>`;
 const prodCard=x=>`<article class="pcard"><div class="pimg">${badge(x)}${media(x)}</div>
  <div class="pbody"><h3>${x.n}</h3><p>${x.d}</p>
  <div class="prow"><span class="price">${x.p}</span><a class="btn btn-dark" href="${x.url||ETSY}" target="_blank" rel="noopener">Buy on Etsy</a></div></div></article>`;
-const genCard=x=>`<article class="pcard"><div class="pimg"><span class="badge gold">Free</span>${media(x)}</div>
+const genCard=x=>`<article class="pcard"><div class="pimg"><span class="badge gold">Free preview</span>${media(x)}</div>
  <div class="pbody"><h3>${x.n}</h3><p>${x.d}</p>
  ${x.url?`<a class="btn btn-gold" href="${x.url}">Open generator</a>`:`<span class="btn btn-soon">Coming soon</span>`}${x.guide?`<a class="glink" href="${x.guide}">How it works →</a>`:''}</div></article>`;
 
