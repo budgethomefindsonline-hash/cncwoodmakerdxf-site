@@ -37,7 +37,7 @@ section{padding:80px 0}
 .ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* top + header */
-.topbar{background:var(--dark2);color:#d8d2c6;font-size:.8rem;text-align:center;padding:8px 12px;letter-spacing:.02em}
+.topbar{background:#a8322a;color:#fff3e6;font-size:.8rem;text-align:center;padding:8px 12px;letter-spacing:.02em}
 .topbar b{color:var(--gold)}
 header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
@@ -68,6 +68,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdro
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--dark) 0%,rgba(31,42,34,0) 22%)}
 .hero-tag{position:absolute;z-index:2;left:28px;bottom:28px;background:rgba(22,32,26,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);padding:12px 16px;border-radius:12px;font-size:.85rem}
+.xmas{background:radial-gradient(ellipse at 20% 0%,#2c5a45 0%,#163a2c 50%,#0f241b 100%)!important}.xmas .hero-grid{position:relative;z-index:2}.xmas .hero-img::before{background:linear-gradient(90deg,#163a2c 0%,rgba(22,58,44,0) 22%)}@media(max-width:900px){.xmas .hero-img::before{background:linear-gradient(0deg,#163a2c 0%,rgba(22,58,44,0) 30%)}}
+.snow,.snow:after{position:absolute;inset:-200px 0 0 0;z-index:3;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(3px 3px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 220px 160px,#fff,transparent),radial-gradient(4px 4px at 300px 90px,rgba(255,255,255,.9),transparent),radial-gradient(2px 2px at 360px 20px,#fff,transparent);background-size:400px 200px;animation:snow 14s linear infinite;opacity:.75}.snow:after{content:"";inset:0;background-size:300px 260px;animation-duration:22s;opacity:.55}@keyframes snow{to{transform:translateY(200px)}}@media(prefers-reduced-motion:reduce){.snow,.snow:after{animation:none}}
 .hero-tag b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--gold)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-text{padding:56px 20px}.hero-img{min-height:340px;order:-1}.hero-img::before{background:linear-gradient(0deg,var(--dark) 0%,rgba(31,42,34,0) 30%)}}
 
@@ -176,7 +178,7 @@ footer a:hover{color:var(--gold)}
 </head>
 <body>
 
-<div class="topbar"><b>New for Christmas:</b> <a href="/christmas" style="color:inherit">Photo Ornament, Vintage Radio &amp; Heart Box generators</a> · DXF + SVG + AI in every file</div>
+<div class="topbar">🎄 <b>New for Christmas:</b> <a href="/christmas" style="color:inherit">Photo Ornament, Vintage Radio &amp; Heart Box generators</a> · 🎁 included with every pack</div>
 
 <header>
   <div class="wrap nav">
@@ -204,20 +206,21 @@ footer a:hover{color:var(--gold)}
 <main id="top">
 
 <!-- HERO -->
-<section class="hero" style="padding:0">
+<section class="hero xmas" style="padding:0;position:relative;overflow:hidden"><div class="snow" aria-hidden="true"></div>
   <div class="hero-grid">
     <div class="hero-text">
-      <span class="eyebrow" style="color:var(--gold)">Laser cut files · Made in London</span>
-      <h1>Wooden gifts that <em>fit the first time</em></h1>
+      <span class="eyebrow" style="color:var(--gold)">🎄 Christmas 2026 · Laser cut files · Made in London</span>
+      <h1>Wooden Christmas gifts that <em>fit the first time</em></h1>
       <p>Premium DXF, SVG and AI files for plywood: bottle gift boxes, keepsake boxes and Christmas decor. You can also design your own box in any size with my online generators: the 3D preview is free.</p>
       <div class="cta">
-        <a class="btn btn-gold" href="#collection">Explore the collection</a>
+        <a class="btn" href="/christmas" style="background:#c0392b;color:#fff">🎄 Christmas gifts</a>
         <a class="btn btn-ghost" href="#generators">Box generators</a>
       </div>
+      <p style="margin-top:18px;font-size:.95rem;color:#f0c46c">🎁 Christmas gift: every download pack now includes the new Photo Ornament, Vintage Radio and Heart Box generators.</p>
     </div>
     <div class="hero-img">
-      <img src="img/bottle-oak.jpg" alt="Laser cut plywood whisky gift box with Art Deco fan cut-outs and engraved oak leaves">
-      <div class="hero-tag"><b>Oak Signature</b>Bottle gift box · 3 mm plywood</div>
+      <img src="img/star-santa.jpg" alt="Laser cut plywood star box with an engraved Santa Claus lid">
+      <div class="hero-tag"><b>Santa Star Box</b>Made with the Star Box generator · 3 mm plywood</div>
     </div>
   </div>
 </section>
@@ -252,6 +255,7 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <span class="eyebrow" style="color:var(--gold)">Free 3D preview · 1 free download a month · New: 3 Christmas generators</span>
     <h2>Box &amp; ornament generators</h2>
+    <p style="background:linear-gradient(90deg,#8e2a22,#b5452f);color:#fff;border-radius:14px;padding:14px 18px;font-weight:600;margin:10px 0 14px">🎁 Christmas gift: buy any download pack and the 3 new Christmas generators (Photo Ornament, Vintage Radio and Heart Box) are included, at no extra cost. <a href="/christmas" style="color:#ffd98a">See the Christmas page →</a></p>
     <p class="sub">Enter your bottle or box size and material thickness, preview it in 3D and download ready-to-cut files. <b>Your first download each month is free.</b> After that, get a download pack on Etsy: <a href="https://www.etsy.com/uk/listing/4626022777/5-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">5 for £1.99</a>, <a href="https://www.etsy.com/uk/listing/4626034100/10-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">10 for £2.99</a> or <a href="https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">20 for £3.99</a>. <b>One pack works in every generator on this site</b>, including the new Photo Ornament, Vintage Radio and Heart Box, and codes you already have keep working. Everything runs in your browser.</p>
     <div class="coll" id="genGrid"></div>
   </div>
@@ -401,9 +405,9 @@ const coll=[
 
 // ✏️ When a generator file is added, set url (e.g. "santa-box.html") and img
 const gens=[
- {n:"Photo Ornament",d:"Christmas tree ornament with your own photo engraved, or a vector design. Bauble, star, heart and more shapes, with names and a hanging loop.",url:"photo-ornament.html",guide:"/guide/photo-ornament-generator",img:"ornament-result",alt:"Laser engraved plywood Christmas ornament with a photo, generator preview"},
- {n:"Vintage Radio Ornament",d:"A retro 1950s, Cathedral or Art Deco radio with a voice-recording module inside. Two-tone wood, dial, knobs and a name plate.",url:"vintage-radio.html",guide:"/guide/vintage-radio-ornament-generator",img:"radio-classic",alt:"Laser cut plywood vintage radio ornament, 3D preview from the generator"},
- {n:"Heart Box",d:"A heart-shaped box with a flexible wall, a lid with an engraved emblem and names, bend tests included.",url:"heart-box.html",guide:"/guide/heart-box-generator",img:"heart-closed",alt:"Laser cut plywood heart box with engraved lid, 3D preview from the generator"},
+ {n:"Photo Ornament",d:"Christmas tree ornament with your own photo engraved, or a vector design. Bauble, star, heart and more shapes, with names and a hanging loop.",url:"photo-ornament.html",guide:"/guide/photo-ornament-generator",img:"ornament-result",gift:1,alt:"Laser engraved plywood Christmas ornament with a photo, generator preview"},
+ {n:"Vintage Radio Ornament",d:"A retro 1950s, Cathedral or Art Deco radio with a voice-recording module inside. Two-tone wood, dial, knobs and a name plate.",url:"vintage-radio.html",guide:"/guide/vintage-radio-ornament-generator",img:"radio-classic",gift:1,alt:"Laser cut plywood vintage radio ornament, 3D preview from the generator"},
+ {n:"Heart Box",d:"A heart-shaped box with a flexible wall, a lid with an engraved emblem and names, bend tests included.",url:"heart-box.html",guide:"/guide/heart-box-generator",img:"heart-closed",gift:1,alt:"Laser cut plywood heart box with engraved lid, 3D preview from the generator"},
  {n:"Bottle Gift Box",d:"Wine, whisky, rum or champagne: any bottle size, with 20+ patterns, text and a 3D preview.",url:"bottle-box.html",guide:"/guide/bottle-gift-box-generator",img:"bottle-champagne",alt:"Bottle gift box made with the generator"},
  {n:"Drawer Organizer",d:"Enter your drawer size and design the compartments, from 1 to 26. Optional bottom panel and fit test.",url:"drawer-organizer.html",guide:"/guide/drawer-organizer-generator",img:"drawer-cutlery",alt:"Laser cut plywood drawer organizer with cutlery compartments"},
  {n:"Jigsaw Puzzle",d:"Choose the size and number of pieces, then engrave your own picture on top.",url:"puzzle.html",guide:"/guide/jigsaw-puzzle-generator",img:"puzzle-table",alt:"Laser cut plywood jigsaw puzzle with an engraved lake cabin scene"},
@@ -475,7 +479,7 @@ const collCard=x=>`<article class="pcard"><div class="pimg">${badge(x)}${media(x
 const prodCard=x=>`<article class="pcard"><div class="pimg">${badge(x)}${media(x)}</div>
  <div class="pbody"><h3>${x.n}</h3><p>${x.d}</p>
  <div class="prow"><span class="price">${x.p}</span><a class="btn btn-dark" href="${x.url||ETSY}" target="_blank" rel="noopener">Buy on Etsy</a></div></div></article>`;
-const genCard=x=>`<article class="pcard"><div class="pimg"><span class="badge gold">Free preview</span>${media(x)}</div>
+const genCard=x=>`<article class="pcard"><div class="pimg">${x.gift?'<span class="badge red">🎁 Included with any pack</span>':'<span class="badge gold">Free preview</span>'}${media(x)}</div>
  <div class="pbody"><h3>${x.n}</h3><p>${x.d}</p>
  ${x.url?`<a class="btn btn-gold" href="${x.url}">Open generator</a>`:`<span class="btn btn-soon">Coming soon</span>`}${x.guide?`<a class="glink" href="${x.guide}">How it works →</a>`:''}</div></article>`;
 
