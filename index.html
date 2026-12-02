@@ -48,7 +48,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdro
 .menu a:hover{color:var(--gold2)}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
 .nav-cta{padding:10px 18px}
-@media(max-width:900px){
+.menu a,.nav-cta{white-space:nowrap}
+@media(max-width:1140px){
   .burger{display:block}
   .menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:16px;padding:20px;background:var(--paper);border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
@@ -175,7 +176,7 @@ footer a:hover{color:var(--gold)}
 </head>
 <body>
 
-<div class="topbar"><b>New:</b> Bottle Gift Box Collection &amp; online generator · Instant download · DXF + SVG + AI in every file</div>
+<div class="topbar"><b>New for Christmas:</b> <a href="/christmas" style="color:inherit">Photo Ornament, Vintage Radio &amp; Heart Box generators</a> · DXF + SVG + AI in every file</div>
 
 <header>
   <div class="wrap nav">
@@ -184,6 +185,7 @@ footer a:hover{color:var(--gold)}
       <span>CNCWoodMakerDXF<small>Laser cut files · London</small></span>
     </a>
     <nav class="menu" id="menu">
+      <a href="/christmas" style="color:#b5452f;font-weight:700">🎄 Christmas</a>
       <a href="#collection">Bottle Boxes</a>
       <a href="#generators">Generators</a>
       <a href="#catalog">Catalog</a>
@@ -248,9 +250,9 @@ footer a:hover{color:var(--gold)}
 <!-- GENERATORS -->
 <section id="generators" class="gen">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--gold)">Free 3D preview · 1 free download a month</span>
-    <h2>Box generators</h2>
-    <p class="sub">Enter your bottle or box size and material thickness, preview it in 3D and download ready-to-cut files. <b>Your first download each month is free.</b> After that, get a download pack on Etsy: <a href="https://www.etsy.com/uk/listing/4626022777/5-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">5 for £1.99</a>, <a href="https://www.etsy.com/uk/listing/4626034100/10-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">10 for £2.99</a> or <a href="https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">20 for £3.99</a>. Everything runs in your browser.</p>
+    <span class="eyebrow" style="color:var(--gold)">Free 3D preview · 1 free download a month · New: 3 Christmas generators</span>
+    <h2>Box &amp; ornament generators</h2>
+    <p class="sub">Enter your bottle or box size and material thickness, preview it in 3D and download ready-to-cut files. <b>Your first download each month is free.</b> After that, get a download pack on Etsy: <a href="https://www.etsy.com/uk/listing/4626022777/5-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">5 for £1.99</a>, <a href="https://www.etsy.com/uk/listing/4626034100/10-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">10 for £2.99</a> or <a href="https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator" target="_blank" rel="noopener" style="text-decoration:underline">20 for £3.99</a>. <b>One pack works in every generator on this site</b>, including the new Photo Ornament, Vintage Radio and Heart Box, and codes you already have keep working. Everything runs in your browser.</p>
     <div class="coll" id="genGrid"></div>
   </div>
 </section>
@@ -362,7 +364,7 @@ footer a:hover{color:var(--gold)}
     <details><summary>Which lasers and software are supported?</summary><p>Any laser that reads DXF or SVG, whether diode, CO₂ or fibre. The files are prepared in LightBurn and also open in xTool Creative Space, Glowforge, Inkscape and LaserGRBL.</p></details>
     <details><summary>Do the files include laser settings?</summary><p>No. Power and speed depend on your machine and material, so always run a small test cut first.</p></details>
     <details><summary>Can I sell what I make?</summary><p>Yes, you can sell the physical items you cut from my files. Reselling or sharing the digital files themselves is not allowed.</p></details>
-    <details><summary>Are the generators free?</summary><p>The design and the 3D preview are free, with no sign-up, and your first download each month is free too. After that, each download uses 1 credit from a pack bought in my Etsy shop: 5 downloads for £1.99, 10 for £2.99 or 20 for £3.99. Credits are saved in your browser.</p></details>
+    <details><summary>Are the generators free?</summary><p>The design and the 3D preview are free, with no sign-up, and your first download each month is free too. After that, each download uses 1 credit from a pack bought in my Etsy shop: 5 downloads for £1.99, 10 for £2.99 or 20 for £3.99. Credits are saved in your browser, and one pack works in every generator on the site, including the Photo Ornament, Vintage Radio and Heart Box.</p></details>
   </div>
 </section>
 </main>
@@ -375,7 +377,7 @@ footer a:hover{color:var(--gold)}
         <p>Laser cut files and online box generators, designed in London.</p>
       </div>
       <div><h4>Shop</h4><ul><li><a href="#collection">Bottle boxes</a></li><li><a href="#catalog">Catalog</a></li><li><a href="#handmade">Handmade</a></li></ul></div>
-      <div><h4>Tools</h4><ul><li><a href="/guide/bottle-gift-box-generator">Bottle box generator</a></li><li><a href="/guide/drawer-organizer-generator">Drawer organizer generator</a></li><li><a href="/guide/jigsaw-puzzle-generator">Jigsaw puzzle generator</a></li><li><a href="/guide/santa-box-generator">Santa box generator</a></li><li><a href="/guide/star-box-generator">Star box generator</a></li><li><a href="/guide/ring-box-generator">Ring box generator</a></li><li><a href="#generators">All generators</a></li><li><a href="#faq">FAQ</a></li><li><a href="#community">Share your build</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="/guide/bottle-gift-box-generator">Bottle box generator</a></li><li><a href="/guide/drawer-organizer-generator">Drawer organizer generator</a></li><li><a href="/guide/jigsaw-puzzle-generator">Jigsaw puzzle generator</a></li><li><a href="/guide/santa-box-generator">Santa box generator</a></li><li><a href="/guide/star-box-generator">Star box generator</a></li><li><a href="/guide/ring-box-generator">Ring box generator</a></li><li><a href="/guide/photo-ornament-generator">Photo ornament generator</a></li><li><a href="/guide/vintage-radio-ornament-generator">Vintage radio ornament generator</a></li><li><a href="/guide/heart-box-generator">Heart box generator</a></li><li><a href="#generators">All generators</a></li><li><a href="#faq">FAQ</a></li><li><a href="#community">Share your build</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
       <div><h4>Follow</h4><ul>
         <li><a href="https://www.etsy.com/shop/CNCWoodMakerDXF" target="_blank" rel="noopener">Etsy</a></li>
         <li><a href="https://www.tiktok.com/@cnc.wood.maker" target="_blank" rel="noopener">TikTok</a></li>
@@ -399,6 +401,9 @@ const coll=[
 
 // ✏️ When a generator file is added, set url (e.g. "santa-box.html") and img
 const gens=[
+ {n:"Photo Ornament",d:"Christmas tree ornament with your own photo engraved, or a vector design. Bauble, star, heart and more shapes, with names and a hanging loop.",url:"photo-ornament.html",guide:"/guide/photo-ornament-generator",img:"ornament-result",alt:"Laser engraved plywood Christmas ornament with a photo, generator preview"},
+ {n:"Vintage Radio Ornament",d:"A retro 1950s, Cathedral or Art Deco radio with a voice-recording module inside. Two-tone wood, dial, knobs and a name plate.",url:"vintage-radio.html",guide:"/guide/vintage-radio-ornament-generator",img:"radio-classic",alt:"Laser cut plywood vintage radio ornament, 3D preview from the generator"},
+ {n:"Heart Box",d:"A heart-shaped box with a flexible wall, a lid with an engraved emblem and names, bend tests included.",url:"heart-box.html",guide:"/guide/heart-box-generator",img:"heart-closed",alt:"Laser cut plywood heart box with engraved lid, 3D preview from the generator"},
  {n:"Bottle Gift Box",d:"Wine, whisky, rum or champagne: any bottle size, with 20+ patterns, text and a 3D preview.",url:"bottle-box.html",guide:"/guide/bottle-gift-box-generator",img:"bottle-champagne",alt:"Bottle gift box made with the generator"},
  {n:"Drawer Organizer",d:"Enter your drawer size and design the compartments, from 1 to 26. Optional bottom panel and fit test.",url:"drawer-organizer.html",guide:"/guide/drawer-organizer-generator",img:"drawer-cutlery",alt:"Laser cut plywood drawer organizer with cutlery compartments"},
  {n:"Jigsaw Puzzle",d:"Choose the size and number of pieces, then engrave your own picture on top.",url:"puzzle.html",guide:"/guide/jigsaw-puzzle-generator",img:"puzzle-table",alt:"Laser cut plywood jigsaw puzzle with an engraved lake cabin scene"},

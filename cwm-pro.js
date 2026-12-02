@@ -16,7 +16,7 @@
     { n: 20, url: 'https://www.etsy.com/uk/listing/4626026213/20-downloads-pack-laser-box-generator', best: true }
   ];
   var K_CRED = 'cncwm_credits', K_USED = 'cncwm_codes_used';
-  var FREE = /\.json$/i;          // saving a project stays free
+  var FREE = /(\.json|_mockup\.png|_TEST\.zip)$/i;          // saving a project stays free
   var GROUP_MS = 4000;            // files started within this time after one paid click count as one download
   // LAUNCH PERIOD switch: true = all downloads free. Launch period ended 30 Nov 2026.
   var LAUNCH_FREE = false;
@@ -27,19 +27,19 @@
   var K_DL = 'cncwm_free_downloads';
 
   var T = {
-    en: { t: 'Download your files', p: 'You have used your free download for this month. The preview stays free. Each next download uses 1 download from a pack: buy one on Etsy (5 for £1.99, 10 for £2.99, 20 for £3.99), then enter the code from the PDF.', mtoast: 'Downloaded · your free download this month',
+    en: { t: 'Download your files', p: 'You have used your free download for this month. The preview stays free. Each next download uses 1 download from a pack: buy one on Etsy (5 for £1.99, 10 for £2.99, 20 for £3.99), then enter the code from the PDF. One pack works in every generator on this site.', mtoast: 'Downloaded · your free download this month',
           left: 'Downloads left in this browser: ', buy: 'Get a pack on Etsy', pk: function (n) { return n + ' downloads'; }, best: 'best value',
           i: 'Code from the PDF', u: 'Add code and download', c: 'Close', e: 'This code is not valid. Check it and try again, or message me on Etsy.',
           used: 'This code has already been added in this browser.', ok: function (n) { return n + ' downloads added. Thank you!'; }, toast: function (n) { return 'Downloaded · ' + n + ' left'; },
           st: 'Enjoying the generator?', sp: 'It\'s free during the launch period. If you\'d like to support my work, have a look at my Etsy shop or grab a download pack 💛 Pack downloads are saved in your browser and only count after the launch period.',
           shop: 'Visit my Etsy shop', sup: 'Support my work', ci: 'Have a pack code? Enter it here', cu: 'Add code', later: 'Maybe later', ftoast: 'Downloaded · free during launch', saved: function (n) { return n + ' downloads saved for later. Thank you for your support!'; } },
-    ro: { t: 'Descarcă fișierele', p: 'Ai folosit descărcarea gratuită din luna aceasta. Previzualizarea rămâne gratuită. Fiecare descărcare următoare folosește 1 descărcare dintr-un pachet: cumpără unul pe Etsy (5 pentru £1.99, 10 pentru £2.99, 20 pentru £3.99) și introdu codul din PDF.', mtoast: 'Descărcat · descărcarea gratuită din luna aceasta',
+    ro: { t: 'Descarcă fișierele', p: 'Ai folosit descărcarea gratuită din luna aceasta. Previzualizarea rămâne gratuită. Fiecare descărcare următoare folosește 1 descărcare dintr-un pachet: cumpără unul pe Etsy (5 pentru £1.99, 10 pentru £2.99, 20 pentru £3.99) și introdu codul din PDF. Un pachet merge la toate generatoarele de pe site.', mtoast: 'Descărcat · descărcarea gratuită din luna aceasta',
           left: 'Descărcări rămase în acest browser: ', buy: 'Cumpără un pachet pe Etsy', pk: function (n) { return n + ' descărcări'; }, best: 'cel mai avantajos',
           i: 'Codul din PDF', u: 'Adaugă codul și descarcă', c: 'Închide', e: 'Codul nu este valid. Verifică-l și încearcă din nou sau scrie-mi pe Etsy.',
           used: 'Acest cod a fost deja adăugat în acest browser.', ok: function (n) { return 'Au fost adăugate ' + n + ' descărcări. Mulțumesc!'; }, toast: function (n) { return 'Descărcat · au rămas ' + n; },
           st: 'Îți place generatorul?', sp: 'Este gratuit în perioada de lansare. Dacă vrei să-mi susții munca, aruncă o privire în magazinul meu de pe Etsy sau ia un pachet de descărcări 💛 Descărcările din pachet se salvează în browser și se folosesc doar după perioada de lansare.',
           shop: 'Vezi magazinul meu de pe Etsy', sup: 'Susține-mi munca', ci: 'Ai un cod de pachet? Introdu-l aici', cu: 'Adaugă codul', later: 'Poate mai târziu', ftoast: 'Descărcat · gratuit în perioada de lansare', saved: function (n) { return n + ' descărcări salvate pentru mai târziu. Mulțumesc pentru susținere!'; } },
-    ru: { t: 'Скачать файлы', p: 'Бесплатное скачивание в этом месяце уже использовано. Предпросмотр остаётся бесплатным. Каждое следующее скачивание использует 1 скачивание из пакета: купите пакет на Etsy (5 за £1.99, 10 за £2.99, 20 за £3.99) и введите код из PDF.', mtoast: 'Скачано · бесплатное скачивание этого месяца',
+    ru: { t: 'Скачать файлы', p: 'Бесплатное скачивание в этом месяце уже использовано. Предпросмотр остаётся бесплатным. Каждое следующее скачивание использует 1 скачивание из пакета: купите пакет на Etsy (5 за £1.99, 10 за £2.99, 20 за £3.99) и введите код из PDF. Один пакет работает во всех генераторах сайта.', mtoast: 'Скачано · бесплатное скачивание этого месяца',
           left: 'Осталось скачиваний в этом браузере: ', buy: 'Купить пакет на Etsy', pk: function (n) { return n + ' скачиваний'; }, best: 'выгоднее всего',
           i: 'Код из PDF', u: 'Добавить код и скачать', c: 'Закрыть', e: 'Код недействителен. Проверьте его и попробуйте ещё раз или напишите мне на Etsy.',
           used: 'Этот код уже добавлен в этом браузере.', ok: function (n) { return 'Добавлено скачиваний: ' + n + '. Спасибо!'; }, toast: function (n) { return 'Скачано · осталось ' + n; },
@@ -60,7 +60,7 @@
 
   var origClick = HTMLAnchorElement.prototype.click;
   var openUntil = 0, pending = [];
-  function paid(a) { return a.hasAttribute('download') && !FREE.test(a.download || ''); }
+  function paid(a) { return a.hasAttribute('download') && !FREE.test(a.download || '') && a.getAttribute('aria-disabled') !== 'true' && !/(^|\s)(dis|off)(\s|$)/.test(a.className || ''); }
   function request(a) {
     if (Date.now() < openUntil) return true;          // part of a download already paid for
     pending.push(a);
@@ -95,7 +95,7 @@
   }
   function flush() {
     var list = pending; pending = [];
-    list.forEach(function (a, i) { setTimeout(function () { a.__cwmOk = true; if (!a.isConnected) { a.style.display = 'none'; document.body.appendChild(a); } origClick.call(a); }, i * 300); });
+    list.forEach(function (a, i) { setTimeout(function () { a.__cwmOk = true; if (!a.isConnected) { a.style.display = 'none'; document.body.appendChild(a); } origClick.call(a); a.__cwmOk = false; }, i * 300); });
   }
   HTMLAnchorElement.prototype.click = function () {
     if (this.__cwmOk || !paid(this) || request(this)) return origClick.apply(this, arguments);
