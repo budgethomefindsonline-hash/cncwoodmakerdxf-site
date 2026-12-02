@@ -17,6 +17,7 @@
   ];
   var K_CRED = 'cncwm_credits', K_USED = 'cncwm_codes_used';
   var FREE = /(\.json|_mockup\.png|_TEST\.zip)$/i;          // saving a project stays free
+  var TESTS_ONLY = /tests only|doar teste|только тесты/i; // a ZIP with only test pieces is free
   var GROUP_MS = 4000;            // files started within this time after one paid click count as one download
   // LAUNCH PERIOD switch: true = all downloads free. Launch period ended 30 Nov 2026.
   var LAUNCH_FREE = false;
@@ -60,7 +61,7 @@
 
   var origClick = HTMLAnchorElement.prototype.click;
   var openUntil = 0, pending = [];
-  function paid(a) { return a.hasAttribute('download') && !FREE.test(a.download || '') && a.getAttribute('aria-disabled') !== 'true' && !/(^|\s)(dis|off)(\s|$)/.test(a.className || ''); }
+  function paid(a) { return a.hasAttribute('download') && !FREE.test(a.download || '') && a.getAttribute('aria-disabled') !== 'true' && !/(^|\s)(dis|off)(\s|$)/.test(a.className || '') && !TESTS_ONLY.test(a.textContent || ''); }
   function request(a) {
     if (Date.now() < openUntil) return true;          // part of a download already paid for
     pending.push(a);

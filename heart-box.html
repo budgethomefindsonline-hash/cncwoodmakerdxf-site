@@ -40,6 +40,7 @@ section.right{display:flex;flex-direction:column;min-width:0;min-height:0}
 #partsView{position:absolute;inset:0;overflow:auto;padding:12px 18px;display:none}
 .plist{border-collapse:collapse;font-size:13px;margin-bottom:10px}.plist td,.plist th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:left}
 #partsView ol li{margin:6px 0}
+.row.lk{grid-template-columns:1fr 30px 96px}.lkb{padding:2px 0;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.lkb.on{background:var(--acc);color:#fff;border-color:var(--acc)}input.autoval{color:#2e7d32;font-style:italic}.adj{background:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;padding:6px 10px;margin:0 0 8px;font-size:12.5px}.adj:empty{display:none}.adj b{display:block;margin-bottom:2px}.adj ul{margin:2px 0 0 16px;padding:0}
 .modesw{display:flex;border:1px solid var(--acc);border-radius:8px;overflow:hidden}.modesw button{border:none;border-radius:0;background:#fff;color:var(--acc);padding:5px 12px}.modesw button.on{background:var(--acc);color:#fff}
 ul.checks li.banner{font-weight:700;border-bottom:2px solid var(--line)}
 button.strong{border-width:2px}
@@ -74,7 +75,7 @@ ul.checks li.err:before{content:"✕";color:var(--err)}
 ul.checks li.err{color:var(--err)}
 ul.checks li.info:before{content:"i";color:#3561a8}
 .note{font-size:12px;color:var(--mut);margin:6px 0}
-@media(max-width:900px){main{grid-template-columns:1fr;height:auto}section.right{order:-1}.row{grid-template-columns:1fr 150px}aside{border-right:none;border-bottom:1px solid var(--line)}.bottom{grid-template-columns:1fr;max-height:none}}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}section.right{order:-1}.row{grid-template-columns:1fr 150px}.row.lk{grid-template-columns:1fr 34px 116px}aside{border-right:none;border-bottom:1px solid var(--line)}.bottom{grid-template-columns:1fr;max-height:none}}
 </style>
 </head>
 <body>
@@ -83,7 +84,7 @@ ul.checks li.info:before{content:"i";color:#3561a8}
   <h1 data-i="title">Heart Box Generator</h1>
   <span class="sub" data-i="sub"></span>
   <span class="sp"></span>
-  <span id="modeSw" class="modesw"><button data-m="simple" data-i="mSimple"></button><button data-m="adv" data-i="mAdv"></button></span>
+  <span id="modeSw" class="modesw"><button data-m="auto" data-i="mAuto"></button><button data-m="adv" data-i="mAdv"></button></span>
   <label class="hsel" id="presetWrap"><span data-i="preset"></span> <select id="preset"></select></label>
   <select id="lang" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="ro">Română</option></select>
 </header>
@@ -108,7 +109,7 @@ ul.checks li.info:before{content:"i";color:#3561a8}
     <div id="stage"><svg id="view" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="c3d"></canvas><div id="partsView"></div></div>
     <div class="bottom">
       <div><h3 data-i="hInfo"></h3><table class="info" id="info"></table><p class="note" id="smpNote"></p></div>
-      <div><h3 data-i="hChecks"></h3><ul class="checks" id="checks"></ul></div>
+      <div><div id="adjBox" class="adj"></div><h3 data-i="hChecks"></h3><ul class="checks" id="checks"></ul></div>
     </div>
   </section>
 </main>
@@ -257,6 +258,7 @@ mDedup:'Liniile de tăiere suprapuse sunt exportate o singură dată ({n} porți
 smpNote:'Tăiați-le întâi pe același placaj. Fantele mostrei: joc −0,1 / 0 / +0,1 mm față de setarea curentă. Banda: jumătatea stângă pas normal, dreapta pas pentru curburi strânse, cu cepuri reale. Îmbinarea A+B: legătura benzilor. Șablonul: raza interioară a peretelui la vârf.'}
 };
 let LANG='en';
+Object.assign(I18N.en,{"mFixLockedP":"{where}: {rot}° per column is above the {lim}° limit. {param} ({cur} mm) and {hpd} ({pcur} mm) are both locked. Unlock {param} or set it to at least {need} mm; do not lower the pitch below {pmin} mm (less than {bar} mm of wood would remain after the {k} mm kerf).","mAuto": "Automatic", "mOK": "Geometry checked · Confirm bending on a plywood sample.", "mat": "Material profile", "o_mat_diode": "Diode laser 10 W · 3 mm plywood (estimated)", "o_mat_co2": "CO₂ laser · 3 mm plywood (estimated)", "o_mat_custom": "Custom (my measured kerf & clearances)", "bedW": "Laser bed width", "bedH": "Laser bed height", "lkOn": "Locked: your value is used. Click to return to Auto.", "lkOff": "Auto: calculated. Click (or type a value) to lock it.", "hAdj": "Automatic settings", "adjAuto": "Auto: {list}", "adjLocked": "Locked: {list}", "adjBend": "{param} raised {a} → {b} mm so the {where} turns {rot}° per slit column (limit {lim}°).", "adjPitch": "Minimum slit pitch lowered {a} → {b} mm (wood left after the {k} mm kerf stays ≥ {bar} mm).", "adjMat": "Kerf {k} · slot play {pl} · lid clearance {lc} mm — estimated for \"{m}\". Measure them with the test samples, then choose Custom.", "adjMatC": "Kerf {k} · slot play {pl} · lid clearance {lc} mm — your measured values.", "mMatEst": "Kerf {k} mm, slot play {pl} mm and lid clearance {lc} mm are ESTIMATED values of the profile \"{m}\". Cut the test samples and enter your measurements under Custom.", "mMatCustom": "Kerf {k} mm, slot play {pl} mm, lid clearance {lc} mm: your measured values.", "mFixLocked": "{where}: {rot}° per column is above the {lim}° limit. {param} is locked at {cur} mm and the slit pitch cannot go below {pmin} mm (now {pcur} mm) without leaving less than {bar} mm of wood after the {k} mm kerf. Unlock {param} or set it to at least {need} mm.", "mFixMax": "{where}: {rot}° per column is above the {lim}° limit and could not be fixed automatically ({param} {cur} mm, {hpd} {pcur} mm). Set {param} to at least {need} mm, unlock \"{hpd}\", or raise the plywood thickness/box size.", "mNoFit": "{part} needs {w} × {h} mm including the sheet margins — it does not fit the {bw} × {bh} mm bed in any orientation (also tried diagonally). Enlarge the bed size or make the box smaller.", "mNoFitT": "Test piece {part} needs {w} × {h} mm and does not fit the bed.", "mSheetBig": "Sheet {i} is {w} × {h} mm — larger than the {bw} × {bh} mm bed.", "mSheets": "Layout: {n} sheet(s), each within the {bw} × {bh} mm bed at 1:1 — {list} mm.", "mDiag": "{part} fits only diagonally: placed at {a}° on its own sheet (kerf-compensated outline, margins and spacing included).", "mWallOne": "Sidewall exported as one continuous piece.", "wSheet": "Sheet", "wDiag": "diagonal {a}°", "sheetN": "Sheet {i} of {n}", "noSheet": "No production sheet (see the errors).", "o_wmode_one": "One continuous strip (single joint) — default", "o_wmode_two": "Two parts (only if you choose it)", "mTwoPiece": "Sidewall split into 2 parts as selected: A {la} mm (tip side) and B {lb} mm (notch side), joined by dovetail locks in the middle of both straight sides (solid {z} mm each side)."});Object.assign(I18N.ru,{"mFixLockedP":"{where}: {rot}° на колонку больше предела {lim}°. {param} ({cur} мм) и {hpd} ({pcur} мм) оба зафиксированы. Разблокируйте {param} или задайте не меньше {need} мм; не уменьшайте шаг ниже {pmin} мм (после реза {k} мм останется меньше {bar} мм дерева).","mAuto": "Автоматически", "mOK": "Геометрия проверена · Подтвердите изгиб на образце фанеры.", "mat": "Профиль материала", "o_mat_diode": "Диодный лазер 10 Вт · фанера 3 мм (оценка)", "o_mat_co2": "CO₂-лазер · фанера 3 мм (оценка)", "o_mat_custom": "Свой (измеренные рез и зазоры)", "bedW": "Ширина стола лазера", "bedH": "Высота стола лазера", "lkOn": "Зафиксировано: используется ваше значение. Нажмите, чтобы вернуть авто.", "lkOff": "Авто: рассчитано. Нажмите (или введите значение), чтобы зафиксировать.", "hAdj": "Автоматические настройки", "adjAuto": "Авто: {list}", "adjLocked": "Зафиксировано: {list}", "adjBend": "{param} увеличен {a} → {b} мм, чтобы {where} поворачивал(а) на {rot}° на колонку прорезей (предел {lim}°).", "adjPitch": "Минимальный шаг прорезей уменьшен {a} → {b} мм (после реза {k} мм остаётся ≥ {bar} мм дерева).", "adjMat": "Рез {k} · люфт паза {pl} · зазор крышки {lc} мм — оценка для «{m}». Измерьте на тестовых образцах и выберите «Свой».", "adjMatC": "Рез {k} · люфт паза {pl} · зазор крышки {lc} мм — ваши измерения.", "mMatEst": "Рез {k} мм, люфт паза {pl} мм и зазор крышки {lc} мм — ОЦЕНОЧНЫЕ значения профиля «{m}». Вырежьте тестовые образцы и введите свои измерения в профиле «Свой».", "mMatCustom": "Рез {k} мм, люфт паза {pl} мм, зазор крышки {lc} мм: ваши измерения.", "mFixLocked": "{where}: {rot}° на колонку больше предела {lim}°. {param} зафиксирован на {cur} мм, а шаг прорезей нельзя сделать меньше {pmin} мм (сейчас {pcur} мм), не оставив меньше {bar} мм дерева после реза {k} мм. Разблокируйте {param} или задайте не меньше {need} мм.", "mFixMax": "{where}: {rot}° на колонку больше предела {lim}°, автоматически исправить не удалось ({param} {cur} мм, {hpd} {pcur} мм). Задайте {param} не меньше {need} мм, разблокируйте «{hpd}» или увеличьте толщину/размер.", "mNoFit": "{part} требует {w} × {h} мм с полями листа — не помещается на стол {bw} × {bh} мм ни в одной ориентации (пробовали и по диагонали). Увеличьте размер стола или уменьшите коробку.", "mNoFitT": "Тестовая деталь {part} требует {w} × {h} мм и не помещается на стол.", "mSheetBig": "Лист {i}: {w} × {h} мм — больше стола {bw} × {bh} мм.", "mSheets": "Раскладка: {n} лист(а), каждый в пределах стола {bw} × {bh} мм в масштабе 1:1 — {list} мм.", "mDiag": "{part} помещается только по диагонали: под {a}° на отдельном листе (контур с компенсацией реза, поля и зазоры учтены).", "mWallOne": "Стенка экспортирована одной сплошной деталью.", "wSheet": "Лист", "wDiag": "по диагонали {a}°", "sheetN": "Лист {i} из {n}", "noSheet": "Нет листа для производства (см. ошибки).", "o_wmode_one": "Одна сплошная полоса (один стык) — по умолчанию", "o_wmode_two": "Две части (только если выбрано)", "mTwoPiece": "Стенка разделена на 2 части по выбору: A {la} мм (сторона кончика) и B {lb} мм (сторона выемки), соединены замками «ласточкин хвост» посередине обоих прямых боков (сплошная зона {z} мм с каждой стороны)."});Object.assign(I18N.ro,{"mFixLockedP":"{where}: {rot}° pe coloană depășește limita de {lim}°. {param} ({cur} mm) și {hpd} ({pcur} mm) sunt ambele blocate. Deblocați {param} sau setați-o la cel puțin {need} mm; nu micșorați pasul sub {pmin} mm (ar rămâne sub {bar} mm de lemn după kerf-ul de {k} mm).","mAuto": "Automat", "mOK": "Geometrie verificată · Confirmați îndoirea pe o mostră de placaj.", "mat": "Profil material", "o_mat_diode": "Laser diodă 10 W · placaj 3 mm (estimat)", "o_mat_co2": "Laser CO₂ · placaj 3 mm (estimat)", "o_mat_custom": "Personalizat (kerf și jocuri măsurate)", "bedW": "Lățimea mesei laserului", "bedH": "Înălțimea mesei laserului", "lkOn": "Blocat: se folosește valoarea dvs. Clic pentru a reveni la Auto.", "lkOff": "Auto: calculat. Clic (sau introduceți o valoare) pentru a bloca.", "hAdj": "Setări automate", "adjAuto": "Auto: {list}", "adjLocked": "Blocate: {list}", "adjBend": "{param} mărită {a} → {b} mm ca {where} să se rotească {rot}° pe coloană de fante (limită {lim}°).", "adjPitch": "Pasul minim al fantelor micșorat {a} → {b} mm (după kerf-ul de {k} mm rămân ≥ {bar} mm de lemn).", "adjMat": "Kerf {k} · joc fantă {pl} · joc capac {lc} mm — estimate pentru „{m}”. Măsurați-le cu mostrele de test, apoi alegeți Personalizat.", "adjMatC": "Kerf {k} · joc fantă {pl} · joc capac {lc} mm — valorile dvs. măsurate.", "mMatEst": "Kerf {k} mm, joc fantă {pl} mm și joc capac {lc} mm sunt valori ESTIMATE ale profilului „{m}”. Tăiați mostrele de test și introduceți măsurătorile la Personalizat.", "mMatCustom": "Kerf {k} mm, joc fantă {pl} mm, joc capac {lc} mm: valorile dvs. măsurate.", "mFixLocked": "{where}: {rot}° pe coloană depășește limita de {lim}°. {param} e blocată la {cur} mm, iar pasul fantelor nu poate scădea sub {pmin} mm (acum {pcur} mm) fără să rămână sub {bar} mm de lemn după kerf-ul de {k} mm. Deblocați {param} sau setați-o la cel puțin {need} mm.", "mFixMax": "{where}: {rot}° pe coloană depășește limita de {lim}° și nu s-a putut corecta automat ({param} {cur} mm, {hpd} {pcur} mm). Setați {param} la cel puțin {need} mm, deblocați „{hpd}” sau măriți grosimea/dimensiunea.", "mNoFit": "{part} are nevoie de {w} × {h} mm cu marginile foii — nu încape pe masa de {bw} × {bh} mm în nicio orientare (încercat și pe diagonală). Măriți masa sau micșorați cutia.", "mNoFitT": "Piesa de test {part} are nevoie de {w} × {h} mm și nu încape pe masă.", "mSheetBig": "Foaia {i} are {w} × {h} mm — mai mare decât masa de {bw} × {bh} mm.", "mSheets": "Așezare: {n} foaie/foi, fiecare în masa de {bw} × {bh} mm la 1:1 — {list} mm.", "mDiag": "{part} încape doar pe diagonală: așezată la {a}° pe o foaie separată (contur compensat cu kerf, margini și distanțe incluse).", "mWallOne": "Peretele este exportat ca o singură piesă continuă.", "wSheet": "Foaia", "wDiag": "diagonal {a}°", "sheetN": "Foaia {i} din {n}", "noSheet": "Nicio foaie de producție (vedeți erorile).", "o_wmode_one": "O singură bandă continuă (o îmbinare) — implicit", "o_wmode_two": "Două părți (doar dacă alegeți)", "mTwoPiece": "Peretele e împărțit în 2 părți, așa cum ați ales: A {la} mm (spre vârf) și B {lb} mm (spre scobitură), unite cu încuietori coadă de rândunică la mijlocul ambelor laturi drepte (zonă plină de {z} mm de fiecare parte)."});
 const tr=(k,p)=>{let s=(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;if(p)for(const q in p)s=s.split('{'+q+'}').join(p[q]);return s};
 const f1=x=>(Math.round(x*10)/10).toString(), f2=x=>(Math.round(x*100)/100).toString();
 
@@ -268,7 +270,7 @@ const FONTKEYS=Object.keys(FONTS),MOTIFS=['none','heart','hearts','infinity','st
 const PARAMS=[
 ['shape','W',120,60,500,1],['shape','L',110,60,500,1],['shape','H',50,15,250,1],['shape','T',3,1,10,0.1],
 ['shape','D',20,0.5,100,0.5],['shape','Rt',20,3,100,0.5],['shape','Rn',6,0.5,40,0.5],['shape','m',4,1.5,25,0.5],
-['joints','wmode','auto','sel',['auto','one','two']],['joints','jsol',4,0,30,0.5],['joints','tw',12,4,60,0.5],['joints','tg',20,3,150,0.5],['joints','play',0,-0.3,0.5,0.01],['joints','fz',4,0,40,0.5],['joints','jl',5,2,15,0.5],['joints','dv',0.7,0,3,0.1],
+['joints','wmode','one','sel',['one','two']],['joints','jsol',4,0,30,0.5],['joints','tw',12,4,60,0.5],['joints','tg',20,3,150,0.5],['joints','play',0,-0.3,0.5,0.01],['joints','fz',4,0,40,0.5],['joints','jl',5,2,15,0.5],['joints','dv',0.7,0,3,0.1],
 ['hinge','hpat','lines','sel',['lines','lens','diamond','slot','wave']],['hinge','hall',false,'cb'],
 ['hinge','hp',2.5,1,10,0.1],['hinge','hpd',1.5,0.8,10,0.1],['hinge','hwx',2.5,0.5,8,0.1],['hinge','hbar',1.2,1.2,5,0.1],
 ['hinge','hl',18,4,150,0.5],['hinge','hb',3,0.8,20,0.1],['hinge','hm',3,1,15,0.5],['hinge','ha',8,1,30,0.5],['hinge','hS',12,0,100,0.5],
@@ -284,10 +286,14 @@ const PARAMS=[
 ['img','ithr',128,1,254,1],['img','iinv',false,'cb'],['img','ilev',1,1,3,1],['img','iblur',1,0,4,1],['img','ismo',0.08,0.01,0.5,0.01],['img','idet',10,3,24,1],['img','imin',0.3,0,10,0.1],
 ['lid','lip',4,1,40,0.5],['lid','lc',0.15,0,2,0.01],['lid','ins','auto','sel',['auto','full','ring']],['lid','insR',4.5,3,30,0.5],
 ['lid','fn',false,'cb'],['lid','fr',8,2,30,0.5],['lid','fp','tip','sel',['tip','side']],
-['cut','k',0.12,0,0.5,0.01],['cut','kc',true,'cb'],['cut','gap',3,0,30,0.5],['cut','sm',5,0,30,0.5]];
-const BED=400,STRIP_MAX=380;
-const SIMPLE=['W','L','H','T','Rt','Rn','t1','t2','t3','tlay'];
-const DEFAULTS={};PARAMS.forEach(p=>DEFAULTS[p[1]]=p[2]);
+['cut','mat','diode','sel',['diode','co2','custom']],['cut','bedW',400,100,1500,1],['cut','bedH',400,100,1500,1],['cut','k',0.12,0,0.5,0.01],['cut','kc',true,'cb'],['cut','gap',3,0,30,0.5],['cut','sm',5,0,30,0.5]];
+/* material profiles: ESTIMATED starting values (kerf, extra slot play, lid insert clearance) - confirm them with the test samples */
+const MATS={diode:{k:0.12,play:0,lc:0.15},co2:{k:0.18,play:0,lc:0.15}};
+const LOCKABLE=['Rt','Rn','tw','tg','hp','hpd','hl','hb','hbar','hwx'];
+const AUTOSHOW=['W','L','H','T','mat','k','play','lc','bedW','bedH','wmode','eshape','ew','dpat','fn','t1','f1','s1','t2','f2','s2','t3','f3','s3','tlay','mot'];
+const OPTS={};
+const DEFAULTS={};PARAMS.forEach(p=>{DEFAULTS[p[1]]=p[2];if(p[3]==='sel')OPTS[p[1]]=p[4]});
+const validVal=(k,v)=>k in DEFAULTS&&typeof v===typeof DEFAULTS[k]&&(!OPTS[k]||OPTS[k].includes(v));
 const UNITS={ha:'°',dang:'°',ithr:'',ilev:'',iblur:'px',idet:'px/mm',imin:'mm²',drows:''};
 const PRESETS={
   lace:{hpat:'lens',hall:true,hp:4,dpat:'lace',dmode:'cut',ddots:true,drows:1,dsz:8,doff:25,eshape:'heart',ew:40,mot:'none',ins:'auto'},
@@ -589,7 +595,7 @@ function build(P){
     /* joint fingers */
     const nf=2*Math.max(1,Math.round((hw/7-1)/2))+1,fh=hw/nf;M.nf=nf;
     if(fh-2*P.dv<3)ck('err','mJointH',{h:f1(fh-2*P.dv)});
-    const cj=1.0,jlz=P.jl/2+cj,L2=2*Lh,one=P.wmode==='one'||(P.wmode==='auto'&&L2+P.jl<=STRIP_MAX);
+    const cj=1.0,jlz=P.jl/2+cj,L2=2*Lh,one=P.wmode!=='two';
     /* full closed midline, S runs clockwise from the notch apex: right half 0..Lh, left half Lh..2Lh */
     const wrap=S=>((S%L2)+L2)%L2;
     const loopAt=S=>{S=wrap(S);if(S<=Lh)return pathAt(mid,S);const q=pathAt(mid,L2-S);return{p:[-q.p[0],q.p[1]],t:[q.t[0],-q.t[1]],R:q.R,i:q.i}};
@@ -601,7 +607,7 @@ function build(P){
     /* two parts: joints in the middle of BOTH straight sides (no bending there); A runs over the tip, B over the notch */
     const walls=one?[{key:'pWall',S0:SJ,len:L2,ownStart:true,ownEnd:false}]:[{key:'pWallA',S0:SJ,len:L2-2*SJ,ownStart:true,ownEnd:true},{key:'pWallB',S0:L2-SJ,len:2*SJ,ownStart:false,ownEnd:false}];
     const joints=one?[SJ]:[SJ,L2-SJ];
-    if(s3-s2<2*jz+2)ck('warn','mJointCurve');if(one)ck('ok','mOnePiece',{l:f1(L2+P.jl),h:f1(hw+2*T),s:f1(SJ),z:f1(jz)});else{ck('ok','mTwoPiece',{la:f1(walls[0].len+P.jl),lb:f1(walls[1].len+P.jl),z:f1(jz)});for(const w of walls)if(w.len+P.jl>STRIP_MAX)ck('warn','mPartLong',{part:tr(w.key),l:f1(w.len+P.jl)})}
+    if(s3-s2<2*jz+2)ck('warn','mJointCurve');if(one)ck('ok','mOnePiece',{l:f1(L2+P.jl),h:f1(hw+2*T),s:f1(SJ),z:f1(jz)});else{ck('ok','mTwoPiece',{la:f1(walls[0].len+P.jl),lb:f1(walls[1].len+P.jl),z:f1(jz)})}
     /* tabs: symmetric sets on the right/left half, outside the free zones at tip and notch and away from every joint */
     const tw=P.tw,jR=joints.map(S=>{S=wrap(S);return S<=Lh?S:L2-S});let ivs=[[s1+P.fz,s3-P.fz]];
     for(const sj of jR){const a=sj-jz,b=sj+jz,nx=[];for(const[x,y]of ivs){if(b<=x||a>=y){nx.push([x,y]);continue}if(a>x)nx.push([x,a]);if(b<y)nx.push([b,y])}ivs=nx}
@@ -698,11 +704,8 @@ function build(P){
       const sl=offsetPoly(slots.find(s=>Math.abs(wrap(s.S-(w.S0+t.u)+L2/2)-L2/2)<1e-6).pts,P.kc?-P.k/2:0),sa=vlen(sub(sl[1],sl[0]))+P.k,sb=vlen(sub(sl[2],sl[1]))+P.k;
       const tabCut=(Math.max(...xs)-Math.min(...xs))-P.k,cA=sa-tabCut,cB=sb-T;M.fit={tabCut,sa,sb,cA,cB};
       const ok=P.kc?Math.abs(cA-P.play)<0.01&&Math.abs(cB-P.play)<0.01:true;ck(ok?'ok':'err',ok?'mFit':'mFitBad',{tw:f2(tabCut),sl:f2(sa),c:f2(cA),t:f2(T),st:f2(sb),c2:f2(cB),e:f2(P.play)})}
-    /* bed size: the strip must stay in one piece */
-    {const BW=BED,BH=BED;M.stripSize=null;for(const wp of wallParts){const b=bbox(comp(wp,P).c[0].pts),sw=b.x1-b.x0,sh=b.y1-b.y0;if(!M.stripSize||sw>M.stripSize[0])M.stripSize=[sw,sh];
-      const fits=(a)=>{const c=Math.cos(a),s=Math.sin(a);return sw*c+sh*s<=BW-2*P.sm&&sw*s+sh*c<=BH-2*P.sm};
-      if(!(fits(0)||fits(PI/2))){let ang=null;for(let a=1;a<90;a+=0.5)if(fits(a*PI/180)){ang=a;break}
-        ck('warn','mBedNo',{w:f1(sw),h:f1(sh),bw:f1(BW),bh:f1(BH),how:ang!==null?tr('howDiag',{a:f1(ang)}):tr('howNo')})}}}
+    /* strip size after kerf compensation (the sheet layout decides the orientation) */
+    M.stripSize=null;for(const wp of wallParts){const b=bbox(comp(wp,P).c[0].pts),sw=b.x1-b.x0,sh=b.y1-b.y0;if(!M.stripSize||sw>M.stripSize[0])M.stripSize=[sw,sh]}
     /* ===== lid: finger notch, emblem, engraving, image, ornaments, insert ===== */
     let lidPoly=L0;const ring=P.m+T+P.lip;
     if(P.fn){const c=P.fp==='side'?[G.h,G.yc]:[0,0];lidPoly=subtractCircle(L0,c,P.fr);if(P.fr>ring-1)ck('warn','mNotch',{r:f1(P.fr),w:f1(ring)});M.notchC=c}
@@ -759,17 +762,54 @@ function build(P){
       {key:'pInsert',c:[{k:'outer',pts:Lins},...(insInner?[{k:'hole',pts:insInner}]:[])]},...wallParts];
     if(emb)M.parts.push({key:'pEmb',c:[{k:'outer',pts:emb.loop},...emb.holes.map(pts=>({k:'hole',pts})),...emb.eng.map(e=>({k:'engrave',pts:e.pts,lvl:e.lvl}))]});
     /* kerf + nesting + layout */
-    M.sheet=layoutSheet(M.parts.map(p=>comp(p,P)),P,ck,true);
+    const LS=layoutSheets(M.parts.map(p=>comp(p,P)),P,ck,true);M.sheets=LS.sheets;M.nofit=LS.nofit;
     ck('info',P.kc&&P.k>0?'mKerf':'mKerfOff',{h:f2(P.k/2)});
-    M.samples=layoutSheet(buildSamples(M).map(p=>comp(p,P)),P,null,false);
-    const bt=buildBendTests(M);M.tests=layoutSheet(bt.parts.map(p=>comp(p,P)),P,null,false);for(const n of bt.notes)ck(n.lv,n.k,n.p);
-    if(M.tests.cross.n)ck('err','mCross',{n:M.tests.cross.n,part:tr(M.tests.cross.part||''),x:f1(M.tests.cross.x),y:f1(M.tests.cross.y)});
-    if(M.sheet.cross.n)ck('err','mCross',{n:M.sheet.cross.n,part:tr(M.sheet.cross.part||''),x:f1(M.sheet.cross.x),y:f1(M.sheet.cross.y)});else ck('ok','mCrossOk',{n:M.sheet.dups});
-    if(M.sheet.W>BED+1e-6||M.sheet.H>BED+1e-6)ck('warn','mSheet400',{w:f1(M.sheet.W),h:f1(M.sheet.H)});
+    for(const n of LS.nofit)ck('err','mNoFit',{part:tr(n.key),w:f1(n.w),h:f1(n.h),bw:f1(P.bedW),bh:f1(P.bedH)});
+    const sheetErr=(arr,tag)=>{let c=0;arr.forEach((S,i)=>{if(S.cross.n){c++;ck('err','mCross',{n:S.cross.n,part:tag+' '+(i+1)+': '+tr(S.cross.part||''),x:f1(S.cross.x),y:f1(S.cross.y)})}
+      if(S.W>P.bedW+1e-6||S.H>P.bedH+1e-6){c++;ck('err','mSheetBig',{i:i+1,w:f1(S.W),h:f1(S.H),bw:f1(P.bedW),bh:f1(P.bedH)})}});return c};
+    if(!sheetErr(M.sheets,tr('wSheet'))&&M.sheets.length)ck('ok','mCrossOk',{n:M.sheets.reduce((a,S)=>a+S.dups,0)});
+    if(M.sheets.length)ck('ok','mSheets',{n:M.sheets.length,bw:f1(P.bedW),bh:f1(P.bedH),list:M.sheets.map((S,i)=>(i+1)+': '+f1(S.W)+' × '+f1(S.H)+(S.deg?' ('+tr('wDiag',{a:f1(S.deg)})+')':'')).join(' · ')});
+    for(const S of M.sheets)if(S.deg)ck('info','mDiag',{part:tr(S.placed[0].key),a:f1(S.deg)});
+    {const wp=M.sheets.flatMap(S=>S.placed.filter(p=>/^pWall/.test(p.key)));if(M.one&&wp.length===1)ck('ok','mWallOne',{})}
+    const SM=layoutSheets(buildSamples(M).map(p=>comp(p,P)),P,null,false);M.samples=SM.sheets;
+    const bt=buildBendTests(M),BT=layoutSheets(bt.parts.map(p=>comp(p,P)),P,null,false);M.tests=BT.sheets;for(const n of bt.notes)ck(n.lv,n.k,n.p);
+    for(const n of [...SM.nofit,...BT.nofit])ck('warn','mNoFitT',{part:tr(n.key),w:f1(n.w),h:f1(n.h)});
+    sheetErr(M.tests,tr('tTests'));
     {const br=[[barMin,'iHinge'],[P.hb-P.k,'hb'],[slotMin,'pBottom'],[M.decoMB,'g_deco'],[M.insRing?P.insR:Infinity,'pInsert'],[P.m+T+P.lip,'pFrame']].filter(x=>x[0]!==undefined&&isFinite(x[0]));
       if(br.length){const mn=br.reduce((a,b)=>b[0]<a[0]?b:a);if(mn[0]<1.2-1e-6)ck('err','mBridgeLow',{b:f2(mn[0]),where:tr(mn[1])});else ck('ok','mBridgeMin',{b:f2(mn[0])})}}
     M.blocked=M.checks.some(c=>c.lv==='err');
   }catch(e){if(e instanceof GeomError){M.fatal=e.key;M.blocked=true;M.checks=[{lv:'err',k:'mGeom',p:{why:tr(e.key)}}];return M}throw e}
+  return M}
+/* ============================ automatic parameters + bend auto-fix ============================ */
+const r05=x=>Math.round(x*2)/2,c05=x=>Math.ceil(x*2-1e-9)/2,c005=x=>Math.ceil(x*20-1e-9)/20,clp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* starting values derived from the box size, thickness, kerf and the bend limit; the build checks them afterwards */
+function autoValues(P){const T=P.T,hw=P.H-3*T,mn=Math.min(P.W,P.L),lim=P.ha*PI/180;
+  const hbar=Math.max(1.2,Math.round(0.4*T*20)/20),hpd=c005(hbar+P.k+0.15),Rmid=hpd/(0.9*lim),tw=clp(Math.round(0.05*(P.W+P.L)),8,15);
+  return{hbar,hpd,hp:Math.max(hpd+0.5,r05((P.hpat==='lines'?0.85:1.35)*T)),hwx:Math.max(0.5,r05(0.83*T)),hb:Math.max(3,r05(T)),hl:clp(Math.round(0.44*hw),10,30),tw,tg:Math.round(1.65*tw),
+    Rt:Math.max(r05(0.18*mn),c05(Rmid+P.m+T/2)),Rn:Math.max(r05(0.05*mn),c05(Rmid-P.m-T/2))}}
+const hasErr=(M,keys)=>M.checks.some(c=>c.lv==='err'&&keys.includes(c.k));
+function solve(U,locks){locks=new Set(locks||[]);const P={...U},adj=[];
+  if(MATS[P.mat])Object.assign(P,MATS[P.mat]);
+  const A=autoValues(P);for(const k of LOCKABLE)if(!locks.has(k))P[k]=A[k];
+  const floor=c005(P.hbar+P.k+0.1),mn=Math.min(P.W,P.L),start={Rt:P.Rt,Rn:P.Rn,hpd:P.hpd};let M=build(P),fail=[];
+  for(let it=0;it<24&&!M.fatal&&M.bend;it++){const R=M.bend.reg,lim=P.ha,Q={...P};let ch=false;fail=[];
+    for(const[rk,key]of[['notch','Rn'],['tip','Rt']]){const g=R[rk];if(!g||!isFinite(g.p))continue;
+      if(!locks.has(key)&&g.rot>lim*0.9+1e-9&&P[key]+0.5<=0.3*mn){P[key]+=0.5;ch=true;continue}
+      if(g.rot>lim+1e-9){if(!locks.has('hpd')&&P.hpd-0.05>=floor-1e-9){P.hpd=+(P.hpd-0.05).toFixed(2);ch=true}else fail.push({rk,key,rot:g.rot})}}
+    if(!ch)break;const M2=build(P);
+    if(M2.fatal||(P.hpd<Q.hpd&&hasErr(M2,['mBarK','mSplit','mBridgeLow']))){Object.assign(P,Q);
+      for(const[rk,key]of[['notch','Rn'],['tip','Rt']]){const g=M.bend.reg[rk];if(g&&g.rot>lim+1e-9&&!fail.some(f=>f.rk===rk))fail.push({rk,key,rot:g.rot})}break}
+    M=M2}
+  if(fail.length&&P.hpd!==start.hpd&&!M.fatal){P.hpd=start.hpd;M=build(P);fail=fail.map(f=>({...f,rot:M.bend.reg[f.rk].rot}))}
+  if(!M.fatal){const T=P.T,limR=P.ha*PI/180;
+    for(const f of fail){const Rm=P.hpd/(0.9*limR),need=f.key==='Rn'?c05(Rm-P.m-T/2):c05(Rm+P.m+T/2);
+      M.checks.push({lv:'err',k:locks.has(f.key)?(locks.has('hpd')?'mFixLockedP':'mFixLocked'):'mFixMax',p:{where:tr(f.rk==='tip'?'rTip':'rNotch'),rot:f1(f.rot),lim:f1(P.ha),param:tr(f.key),cur:f1(P[f.key]),need:f1(need),pmin:f2(floor),pcur:f2(P.hpd),bar:f2(P.hbar),k:f2(P.k),hpd:tr('hpd')}})}
+    if(fail.length){const w=fail.map(f=>tr(f.rk==='tip'?'rTip':'rNotch'));M.checks=M.checks.filter(c=>!(c.k==='mBendRegBad'&&w.includes(c.p.where)));M.blocked=true}}
+  for(const k of['Rn','Rt'])if(P[k]!==start[k])adj.push({k:'adjBend',p:{param:tr(k),a:f1(start[k]),b:f1(P[k]),where:tr(k==='Rn'?'rNotch':'rTip'),rot:M.bend?f1(M.bend.reg[k==='Rn'?'notch':'tip'].rot):'?',lim:f1(P.ha)}});
+  if(P.hpd!==start.hpd)adj.push({k:'adjPitch',p:{a:f2(start.hpd),b:f2(P.hpd),k:f2(P.k),bar:f2(P.hbar)}});
+  M.adj=adj;M.auto=A;M.locks=[...locks];M.U=U;
+  if(!M.fatal){if(MATS[P.mat])M.checks.push({lv:'info',k:'mMatEst',p:{m:tr('o_mat_'+P.mat),k:f2(P.k),pl:f2(P.play),lc:f2(P.lc)}});else M.checks.push({lv:'info',k:'mMatCustom',p:{k:f2(P.k),pl:f2(P.play),lc:f2(P.lc)}});
+    if(!M.blocked)M.blocked=M.checks.some(c=>c.lv==='err')}
   return M}
 /* remove the small swallow-tail loops an offset creates where a pointed slot is narrower than the kerf */
 function untangle(p){p=p.slice();let guard=0;
@@ -844,37 +884,60 @@ function shelf(items,Wc,gap){const order=items.map((_,i)=>i).sort((a,b)=>items[b
 function pack(items,gap,lim=Infinity){const maxW=Math.max(...items.map(i=>i.w)),sumW=items.reduce((s,i)=>s+i.w+gap,0);let best=null,bestFit=null;
   for(let k=0;k<=120;k++){const r=shelf(items,maxW+(sumW-maxW)*k/120,gap),sc=r.W*r.H*(1+0.12*Math.abs(Math.log(r.W/r.H)));if(!best||sc<best.sc)best={...r,sc};if(r.W<=lim&&r.H<=lim&&(!bestFit||sc<bestFit.sc))bestFit={...r,sc}}return bestFit||best}
 const xf=(pts,dx,dy)=>pts.map(p=>[p[0]+dx,p[1]+dy]);
-function layoutSheet(parts,P,ck,main){
+const rotPts=(pts,th)=>{if(!th)return pts;const c=Math.cos(th),s=Math.sin(th);return pts.map(([x,y])=>[x*c-y*s,x*s+y*c])};
+/* arrange parts on as many bed-sized sheets as needed: 0° / 90° first, diagonal (own sheet) only when a part fits no other way.
+   Fit is measured on the cutting contours (already kerf-compensated), with the sheet margin and the spacing between parts. */
+function layoutSheets(parts,P,ck,main){
   let items=parts.map(p=>({p,kids:[]}));const gmin=Math.max(P.gap,1);
-  if(main){/* nest smaller parts inside big openings (frame opening, insert ring hole) to save plywood */
-    const outerOf=p=>p.c.find(c=>c.k==='outer').pts;
+  if(main){const outerOf=p=>p.c.find(c=>c.k==='outer').pts;
     const conts=[];for(const it of items)for(const c of it.p.c)if(c.k==='hole'&&Math.abs(polyArea(c.pts))>800)conts.push({it,hole:c.pts,used:false});
     const nest=items.filter(it=>it.p.key==='pInsert'||it.p.key==='pEmb').sort((a,b)=>Math.abs(polyArea(outerOf(b.p)))-Math.abs(polyArea(outerOf(a.p))));
-    for(const nb of nest){const o=outerOf(nb.p),ob=bbox(o);let done=null,best=0;
+    for(const nb of nest){const o=outerOf(nb.p),ob=bbox(o);let done=null;
       for(const ct of conts){if(ct.used||ct.it===nb)continue;const hb=bbox(ct.hole),cx=(hb.x0+hb.x1)/2-(ob.x0+ob.x1)/2;
         for(let k=0;k<=24&&!done;k++){const fy=0.5+(k%2?1:-1)*Math.ceil(k/2)*0.04,dy=hb.y0+(hb.y1-hb.y0)*fy-(ob.y0+ob.y1)/2,q=trP(o,[cx,dy]);
-          if(!q.every(p=>pip(p,ct.hole))||polysCross(q,ct.hole))continue;const g=polyPolyDist(q,ct.hole);if(nb.p.key==='pInsert')best=Math.max(best,g);if(g>=gmin)done={ct,dx:cx,dy,g}}
+          if(!q.every(p=>pip(p,ct.hole))||polysCross(q,ct.hole))continue;const g=polyPolyDist(q,ct.hole);if(g>=gmin)done={ct,dx:cx,dy,g}}
         if(done)break}
-      if(nb.p.key==='pInsert'&&!done){let g=0;const fr=items.find(i=>i.p.key==='pFrame'),op=fr.p.c.find(c=>c.k==='hole'&&c.pts.length>50).pts;if(pip(o[0],op)&&!polysCross(o,op))g=polyPolyDist(o,op);ck('info','mNoNest',{g:f2(g),min:f1(gmin)})}
+      if(nb.p.key==='pInsert'&&!done&&ck){let g=0;const fr=items.find(i=>i.p.key==='pFrame'),op=fr.p.c.find(c=>c.k==='hole'&&c.pts.length>50).pts;if(pip(o[0],op)&&!polysCross(o,op))g=polyPolyDist(o,op);ck('info','mNoNest',{g:f2(g),min:f1(gmin)})}
       if(done){done.ct.used=true;done.ct.it.kids.push({p:nb.p,dx:done.dx,dy:done.dy});items=items.filter(i=>i!==nb);for(const ct of conts)if(ct.it===nb)ct.used=true;
-        ck('ok','mNestE',{a:tr(nb.p.key),b:tr(done.ct.it.p.key),g:f2(done.g)})}}}
-  items.forEach(it=>{const b=bbox(it.p.c.flatMap(c=>c.pts));it.b=b;it.w=b.x1-b.x0;it.h=b.y1-b.y0});
-  const pk=pack(items,P.gap,BED-2*P.sm),placed=[];
-  items.forEach((it,i)=>{const dx=P.sm+pk.pos[i][0]-it.b.x0,dy=P.sm+pk.pos[i][1]-it.b.y0;
-    placed.push({key:it.p.key,c:it.p.c.map(c=>({...c,pts:xf(c.pts,dx,dy)}))});
-    for(const kd of it.kids)placed.push({key:kd.p.key,parent:it.p.key,c:kd.p.c.map(c=>({...c,pts:xf(c.pts,dx+kd.dx,dy+kd.dy)}))})});
-  const W=pk.W+2*P.sm,H=pk.H+2*P.sm;
-  let bad=false;const outer=placed.map(p=>p.c.find(c=>c.k==='outer').pts),bbs=outer.map(bbox);
-  for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){const a=bbs[i],b=bbs[j];if(a.x1<b.x0||b.x1<a.x0||a.y1<b.y0||b.y1<a.y0)continue;
-    const A=placed[i],B=placed[j];
+        if(ck)ck('ok','mNestE',{a:tr(nb.p.key),b:tr(done.ct.it.p.key),g:f2(done.g)})}}}
+  const UW=P.bedW-2*P.sm,UH=P.bedH-2*P.sm,g=P.gap,E=1e-9;
+  for(const it of items){it.all=[{key:it.p.key,c:it.p.c}].concat(it.kids.map(k=>({key:k.p.key,parent:it.p.key,c:k.p.c.map(c=>({...c,pts:xf(c.pts,k.dx,k.dy)}))})));
+    const pts=it.all.flatMap(q=>q.c.flatMap(c=>c.pts)),dims=th=>{const b=bbox(rotPts(pts,th));return{th,w:b.x1-b.x0,h:b.y1-b.y0}};
+    it.orients=[dims(0),dims(PI/2)].filter(o=>o.w<=UW+E&&o.h<=UH+E).sort((a,b)=>a.h-b.h);
+    if(!it.orients.length){let best=null;for(let a=0.5;a<90;a+=0.5){const o=dims(a*PI/180);if(o.w<=UW+E&&o.h<=UH+E&&(!best||o.w*o.h<best.w*best.h))best={...o,deg:a}}
+      if(best)it.diag=best;else{const d=dims(0);it.nofit={w:d.w+2*P.sm,h:d.h+2*P.sm}}}}
+  const sheets=[],diag=[],nofit=[];
+  const reg=items.filter(it=>it.orients.length).sort((a,b)=>b.orients[0].h-a.orients[0].h||b.orients[0].w-a.orients[0].w);
+  for(const it of reg){let done=false;
+    for(const sh of sheets){for(const s of sh.shelves){for(const o of it.orients)if(o.h<=s.h+E&&s.x+o.w<=UW+E){sh.items.push({it,o,x:s.x,y:s.y});s.x+=o.w+g;done=true;break}if(done)break}
+      if(done)break;const y=sh.usedH+g;for(const o of it.orients)if(y+o.h<=UH+E){sh.shelves.push({y,h:o.h,x:o.w+g});sh.usedH=y+o.h;sh.items.push({it,o,x:0,y});done=true;break}if(done)break}
+    if(!done){const o=it.orients[0];sheets.push({items:[{it,o,x:0,y:0}],shelves:[{y:0,h:o.h,x:o.w+g}],usedH:o.h})}}
+  for(const it of items){if(it.diag)diag.push({items:[{it,o:it.diag,x:0,y:0}],deg:it.diag.deg});if(it.nofit)nofit.push({key:it.p.key,...it.nofit})}
+  const out=[...sheets,...diag].map(sh=>{const placed=[];let W=0,H=0;
+    for(const{it,o,x,y}of sh.items){const rot=it.all.map(q=>({...q,c:q.c.map(c=>({...c,pts:rotPts(c.pts,o.th)}))})),b=bbox(rot.flatMap(q=>q.c.flatMap(c=>c.pts))),dx=P.sm+x-b.x0,dy=P.sm+y-b.y0;
+      for(const q of rot)placed.push({key:q.key,parent:q.parent,rot:o.th,c:q.c.map(c=>({...c,pts:xf(c.pts,dx,dy)}))});W=Math.max(W,P.sm+x+o.w+P.sm);H=Math.max(H,P.sm+y+o.h+P.sm);
+      /* diagonal sheet: dedupe and crossing checks run on the unrotated part (exact coordinates), the result is then rotated */
+      if(sh.deg)sh.src={all:it.all,th:o.th,dx,dy}}
+    return finishSheet(placed,W,H,P,ck,gmin,sh.deg,sh.src)});
+  return{sheets:out,nofit}}
+/* T-junctions (an open slit ending on another contour): insert the end point as a vertex of that contour, so after rotation and rounding both share the exact same point */
+function snapT(chains){const cell=4,grid=new Map(),key=(x,y)=>Math.floor(x/cell)+','+Math.floor(y/cell);
+  chains.forEach((c,ci)=>{const p=c.pts,n=p.length,m=c.closed?n:n-1;for(let i=0;i<m;i++){const a=p[i],b=p[(i+1)%n];for(let x=Math.floor(Math.min(a[0],b[0])/cell);x<=Math.floor(Math.max(a[0],b[0])/cell);x++)for(let y=Math.floor(Math.min(a[1],b[1])/cell);y<=Math.floor(Math.max(a[1],b[1])/cell);y++){const k=x+','+y;(grid.get(k)||grid.set(k,[]).get(k)).push([ci,i])}}});
+  const ins=new Map();
+  chains.forEach((c,ci)=>{if(c.closed)return;for(const q of[c.pts[0],c.pts[c.pts.length-1]])for(const[cj,i]of grid.get(key(q[0],q[1]))||[]){if(cj===ci)continue;const P2=chains[cj].pts,a=P2[i],b=P2[(i+1)%P2.length],d=sub(b,a),L2=dot(d,d);if(L2<1e-18)continue;
+      const t=dot(sub(q,a),d)/L2;if(t<=1e-9||t>=1-1e-9)continue;const r=sub(q,add(a,mul(d,t)));if(dot(r,r)>1e-12)continue;const k=cj+'|'+i;(ins.get(k)||ins.set(k,[]).get(k)).push([t,q]);break}});
+  const byC=new Map();for(const[k,v]of ins){const[cj,i]=k.split('|').map(Number);(byC.get(cj)||byC.set(cj,new Map()).get(cj)).set(i,v.sort((x,y)=>x[0]-y[0]).map(x=>x[1]))}
+  for(const[cj,m]of byC){const p=chains[cj].pts,o=[];p.forEach((pt,i)=>{o.push(pt);if(m.has(i))o.push(...m.get(i))});chains[cj].pts=o}}
+function finishSheet(placed,W,H,P,ck,gmin,deg,src){let bad=false;const outer=placed.map(p=>p.c.find(c=>c.k==='outer').pts),bbs=outer.map(bbox);
+  for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){const a=bbs[i],b=bbs[j];if(a.x1<b.x0||b.x1<a.x0||a.y1<b.y0||b.y1<a.y0)continue;const A=placed[i],B=placed[j];
     if(A.parent===B.key||B.parent===A.key){const kid=A.parent?i:j,par=A.parent?j:i,hole=placed[par].c.filter(c=>c.k==='hole').map(c=>c.pts).find(h=>pip(outer[kid][0],h));
       if(!hole||polysCross(outer[kid],hole)||polyPolyDist(outer[kid],hole)<gmin-1e-6){bad=true;if(ck)ck('err','mOverlap',{a:tr(A.key),b:tr(B.key)})}continue}
     if(polysCross(outer[i],outer[j])||pip(outer[i][0],outer[j])||pip(outer[j][0],outer[i])){bad=true;if(ck)ck('err','mOverlap',{a:tr(A.key),b:tr(B.key)})}}
-  const cutPolys=[],eng=[];for(const p of placed)for(const c of p.c){if(c.k==='engrave')eng.push({pts:c.pts,lvl:c.lvl||1});else cutPolys.push({pts:c.pts,closed:c.k!=='line',L:c.k==='outer'?'o':'i'})}
-  const mg=mergeCut(cutPolys),cross=findCrossings(mg.chains,placed);
-  if(ck&&!bad)ck('ok','mLayoutOk',{n:placed.length,w:f1(W),h:f1(H)});
-  if(ck&&mg.dups)ck('info','mDedup',{n:mg.dups});
-  return{W,H,placed,cut:mg.chains,eng,dups:mg.dups,cross}}
+  const cutPolys=[],eng=[];for(const p of placed)for(const c of p.c)if(c.k==='engrave')eng.push({pts:c.pts,lvl:c.lvl||1});
+  const base=src?src.all.map(q=>({key:q.key,c:q.c})):placed;for(const p of base)for(const c of p.c)if(c.k!=='engrave')cutPolys.push({pts:c.pts,closed:c.k!=='line',L:c.k==='outer'?'o':'i'});
+  const mg=mergeCut(cutPolys),cross=findCrossings(mg.chains,base);
+  if(src){snapT(mg.chains);const T=pts=>xf(rotPts(pts,src.th),src.dx,src.dy);for(const ch of mg.chains)ch.pts=T(ch.pts);if(cross.n){const q=T([[cross.x,cross.y]])[0];cross.x=q[0];cross.y=q[1]}}
+  return{W,H,placed,cut:mg.chains,eng,dups:mg.dups,cross,bad,deg}}
 /* merge coincident cuts (one pass per line), keep outer-profile cuts on CUT_OUTER and remove any inner cut that runs on top of them */
 function mergeCut(polys){const R=x=>Math.round(x*1e4)/1e4,groups=new Map();
   for(const pl of polys){const p=pl.pts.map(q=>[R(q[0]),R(q[1])]),n=p.length,m=pl.closed?n:n-1;
@@ -950,31 +1013,39 @@ function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;co
 
 /* everything that goes into the ZIP; README is always English */
 function zipFiles(M,base){const L0=LANG;LANG='en';try{const P=M.P,f=[],T=P.T,date=new Date().toISOString().slice(0,10);
-  if(!M.blocked){f.push([base+'.svg',toSVG(M.sheet,base)],[base+'.dxf',toDXF(M.sheet)],[base+'.ai',toAI(M.sheet,base)])}
-  f.push(['tests/bend-tests.svg',toSVG(M.tests,'Bend tests 1:1')],['tests/bend-tests.dxf',toDXF(M.tests)],['tests/test-samples.svg',toSVG(M.samples,'Test samples')],['tests/test-samples.dxf',toDXF(M.samples)]);
-  const parts=S=>{const m=new Map();for(const p of S.placed){const b=bbox(p.c.find(c=>c.k==='outer').pts),k=tr(p.key)+' — '+f1(b.x1-b.x0)+' x '+f1(b.y1-b.y0)+' mm';m.set(k,(m.get(k)||0)+1)}return[...m].map(([k,n])=>`  - ${n} x ${k}`).join('\n')};
-  const errs=M.checks.filter(c=>c.lv==='err').map(c=>'  - '+tr(c.k,c.p)).join('\n'),fits=M.sheet.W<=BED&&M.sheet.H<=BED;
-  const wall=M.one?`one continuous strip ${f1(M.stripSize[0])} x ${f1(M.stripSize[1])} mm with a single dovetail joint in the middle of the right straight side`:`two parts (A over the tip, B over the notch), each at most ${STRIP_MAX} mm, joined by dovetail locks in the middle of both straight sides`;
+  const nm=(b,i,n)=>n>1?`${b}_sheet-${i+1}`:b;
+  if(!M.blocked)M.sheets.forEach((S,i,a)=>{const b=nm(base,i,a.length),t=a.length>1?`${base} - sheet ${i+1} of ${a.length}`:base;f.push([b+'.svg',toSVG(S,t)],[b+'.dxf',toDXF(S)],[b+'.ai',toAI(S,t)])});
+  M.tests.forEach((S,i,a)=>{const b=nm('tests/bend-tests',i,a.length);f.push([b+'.svg',toSVG(S,'Bend tests 1:1')],[b+'.dxf',toDXF(S)])});
+  M.samples.forEach((S,i,a)=>{const b=nm('tests/test-samples',i,a.length);f.push([b+'.svg',toSVG(S,'Test samples')],[b+'.dxf',toDXF(S)])});
+  const parts=S=>{const m=new Map();for(const p of S.placed){const o=p.c.find(c=>c.k==='outer').pts,r=p.rot?rotPts(o,-p.rot):o,b=bbox(r),k=tr(p.key)+' - '+f1(b.x1-b.x0)+' x '+f1(b.y1-b.y0)+' mm'+(p.rot?` (rotated ${f1(p.rot*180/PI)} deg)`:'');m.set(k,(m.get(k)||0)+1)}return[...m].map(([k,n])=>`      ${n} x ${k}`).join('\n')};
+  const sheetList=(arr,b)=>arr.map((S,i)=>`  ${nm(b,i,arr.length).replace(/^tests\//,'tests/')} : ${f1(S.W)} x ${f1(S.H)} mm${S.deg?` - strip placed diagonally (${f1(S.deg)} deg)`:''}\n${parts(S)}`).join('\n');
+  const errs=M.checks.filter(c=>c.lv==='err').map(c=>'  - '+tr(c.k,c.p)).join('\n');
+  const wall=M.one?`one continuous strip ${f1(M.stripSize[0])} x ${f1(M.stripSize[1])} mm with a single dovetail joint in the middle of the right straight side`:`two parts (A over the tip, B over the notch), joined by dovetail locks in the middle of both straight sides`;
   const steps=['asm1','asm2',M.one?'asm3':'asm3b',M.one?'asm4':null,'asm5','asm6'].filter(Boolean).map((k,i)=>`  ${i+1}. ${tr(k)}`).join('\n');
+  const auto=M.auto?LOCKABLE.map(k=>`${k} ${P[k]}${M.locks.includes(k)?' (locked)':''}`).join(', '):'';
   f.push(['README.txt',`CNCWoodMakerDXF - Heart Box (laser-cut plywood)
 Generated ${date} with the CNCWoodMakerDXF Heart Box Generator.
 
 BOX
   Outer size: ${P.W} x ${P.L} mm (width x length, top to tip), total height ${P.H} mm with the lid${M.emb?` (+${T} mm emblem)`:''}
   Plywood thickness: ${T} mm - usable inner height ${f1(M.hw)} mm
+  Material profile: ${MATS[P.mat]?tr('o_mat_'+P.mat)+' - ESTIMATED values, confirm them with tests/test-samples':'custom (your measured values)'}
   Kerf (laser cut width): ${P.k} mm - kerf compensation ${P.kc?`ON (outer profiles +${f2(P.k/2)} mm, holes and slots -${f2(P.k/2)} mm)`:'OFF (nominal geometry)'}
   Extra slot play: ${P.play} mm - lid insert clearance: ${P.lc} mm per side
   Sidewall: ${wall}
-  Sheet: ${f1(M.sheet.W)} x ${f1(M.sheet.H)} mm ${fits?'(fits a 400 x 400 mm laser bed)':'(LARGER than a 400 x 400 mm bed - make the box smaller)'}
-  All files are 1:1 in millimetres.
+  Hinge and joint values used: ${auto}
+  Laser bed: ${P.bedW} x ${P.bedH} mm, sheet margin ${P.sm} mm, spacing between parts ${P.gap} mm.
+  All files are 1:1 in millimetres. Every sheet fits the bed.
+
+SHEETS
+${M.blocked?`  NOTE: the production sheets are NOT included - the generator found errors:\n${errs}\n  Fix them in the generator and download again. The test pieces below are valid.\n`:sheetList(M.sheets,base)+'\n'}${sheetList(M.tests,'tests/bend-tests')}
+${sheetList(M.samples,'tests/test-samples')}
 
 FILES
-${M.blocked?`  NOTE: the main sheet is NOT included - the generator found geometry errors:\n${errs}\n  Fix them in the generator and download again. The tests below are valid.\n`:`  ${base}.svg / .dxf / .ai - main sheet (the .ai file is PDF-compatible)\n`}  tests/bend-tests.svg / .dxf - 1:1 bend tests: the real band sections at the tip and the notch with matching jigs
-  tests/test-samples.svg / .dxf - slot fit coupon, flex strip, wall joint pieces, bend gauge${P.dpat!=='none'?', ornament strip':''}
+  ${M.blocked?'(production sheets withheld, see above)':`${base}${M.sheets.length>1?'_sheet-N':''}.svg / .dxf / .ai - production sheet${M.sheets.length>1?'s':''} (the .ai file is PDF-compatible)`}
+  tests/bend-tests - 1:1 bend tests: the real band sections at the tip and the notch with matching jigs
+  tests/test-samples - slot fit coupon, flex strip, wall joint pieces, bend gauge${P.dpat!=='none'?', ornament strip':''}
   README.txt, LICENSE.txt
-
-PARTS (main sheet)
-${parts(M.sheet)}
 
 LAYERS (cut in this order)
   1. ENGRAVE   - black #000000 - LightBurn mode: Fill
@@ -986,7 +1057,8 @@ LAYERS (cut in this order)
 FIRST: CUT THE BEND TEST
   Cut tests/bend-tests on the same plywood with the same settings before the whole box.
   Bend each band section into its jig (tip = convex, notch = concave). If it cracks,
-  lower the minimum slit pitch or increase the tip/notch radius in the generator and cut again.
+  increase the tip/notch radius in the generator and cut again.
+  The geometry is checked by the generator; only a plywood sample confirms the bend.
 
 ASSEMBLY
 ${steps}
@@ -1065,40 +1137,60 @@ function render3D(ctx,W,H,S,cam){
 
 /* ============================ UI ============================ */
 if(typeof document!=='undefined'){
-  let MODE='simple';try{MODE=localStorage.getItem('heartbox.mode')||'simple'}catch(e){}
+  let MODE='auto';try{MODE=localStorage.getItem('heartbox.mode')==='adv'?'adv':'auto'}catch(e){}
+  let LOCKS=new Set();try{LOCKS=new Set((JSON.parse(localStorage.getItem('heartbox.locks')||'[]')||[]).filter(k=>LOCKABLE.includes(k)))}catch(e){}
+  const saveLocks=()=>{try{localStorage.setItem('heartbox.locks',JSON.stringify([...LOCKS]))}catch(e){}};
   let P={...DEFAULTS},M=null,tab='3d',vb=null,lastKey='',SC=null;const cam={az:-28,el:36,zoom:1,open:0};
-  try{const s=JSON.parse(localStorage.getItem('heartbox.v2')||'null');if(s){for(const k in DEFAULTS)if(k in s&&typeof s[k]===typeof DEFAULTS[k])P[k]=s[k];}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('heartbox.v2')||'null');if(s){for(const k in DEFAULTS)if(validVal(k,s[k]))P[k]=s[k];}}catch(e){}
   try{const l=localStorage.getItem('cncwm_lang');LANG=['en','ro','ru'].includes(l)?l:'en'}catch(e){LANG='en'}
   const $=id=>document.getElementById(id),svg=$('view'),cv=$('c3d');
   const save=()=>{try{localStorage.setItem('heartbox.v2',JSON.stringify(P))}catch(e){}};
-  const optLabel=(k,v)=>tr('o_'+(k==='f1'||k==='f2'?'font':k)+'_'+v);
+  const optLabel=(k,v)=>tr('o_'+(k==='f1'||k==='f2'||k==='f3'?'font':k)+'_'+v);
   function imgTools(){const d=document.createElement('div');d.className='imgtools';
     d.innerHTML=`<div class="btns"><button class="sec" id="bUpload">${tr('bUpload')}</button><button class="sec" id="bDraw">${tr('bDraw')}</button><button class="sec" id="bImgDel">${tr('bImgDel')}</button></div><div class="imgrow">${IMG.url?`<img src="${IMG.url}" alt="">`:''}<span class="note">${IMG.src?tr('imgInfo',{w:IMG.w,h:IMG.h}):tr('imgNone')}</span></div>`;
     d.querySelector('#bUpload').onclick=()=>$('imgFile').click();d.querySelector('#bDraw').onclick=openPad;
     d.querySelector('#bImgDel').onclick=()=>{IMG.src=null;IMG.url=null;IMG.id++;try{localStorage.removeItem('heartbox.img')}catch(e){}buildControls();run()};return d}
   function buildControls(){const box=$('controls'),openG=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.g));box.innerHTML='';const groups={};const first=!openG.size;
-    for(const pr0 of PARAMS){const[g0,k,def,a,b,c]=pr0;if(MODE==='simple'&&!SIMPLE.includes(k))continue;const g=MODE==='simple'?'simple':g0;if(!groups[g]){const d=document.createElement('details');d.dataset.g=g;d.open=g==='simple'||(first?(g==='deco'||g==='emb'||g==='engr'):openG.has(g));d.innerHTML=`<summary>${tr('g_'+g)}</summary>`;box.appendChild(d);groups[g]=d;if(g==='img')d.appendChild(imgTools())}
+    for(const pr0 of PARAMS){const[g0,k,def,a,b,c]=pr0;if(MODE==='auto'&&(!AUTOSHOW.includes(k)||(['k','play','lc'].includes(k)&&P.mat!=='custom')))continue;const g=g0;if(!groups[g]){const d=document.createElement('details');d.dataset.g=g;d.open=MODE==='auto'||(first?(g==='deco'||g==='emb'||g==='engr'):openG.has(g));d.innerHTML=`<summary>${tr('g_'+g)}</summary>`;box.appendChild(d);groups[g]=d;if(g==='img')d.appendChild(imgTools())}
       const row=document.createElement('div');row.className='row'+(a==='text'?' wide':'');let inp;
       if(a==='cb'){inp=document.createElement('input');inp.type='checkbox';inp.checked=!!P[k]}
       else if(a==='sel'){inp=document.createElement('select');for(const v of b){const o=document.createElement('option');o.value=v;o.textContent=optLabel(k,v);inp.appendChild(o)}inp.value=P[k]}
       else if(a==='text'){inp=document.createElement('input');inp.type='text';inp.maxLength=60;inp.value=P[k];inp.placeholder=k==='t1'?tr('phName'):k==='t3'?'Forever':'14.02.2027'}
       else{inp=document.createElement('input');inp.type='number';inp.min=a;inp.max=b;inp.step=c;inp.value=P[k]}
       inp.id='p_'+k;const lab=document.createElement('label');lab.htmlFor=inp.id;const un=UNITS[k]!==undefined?UNITS[k]:(typeof def==='number'?'mm':'');lab.innerHTML=tr(k)+(un?`<span class="u">${un}</span>`:'');
-      row.appendChild(lab);row.appendChild(inp);groups[g].appendChild(row);
-      inp.addEventListener(a==='cb'||a==='sel'?'change':'input',()=>{if(a==='cb')P[k]=inp.checked;else if(a==='sel'||a==='text')P[k]=inp.value;else{const v=parseFloat(inp.value);if(!isFinite(v))return;P[k]=Math.max(a,Math.min(b,v))}save();schedule()})}
-    document.querySelectorAll('#modeSw button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('presetWrap').style.display=MODE==='simple'?'none':'';
+      row.appendChild(lab);const lockable=MODE==='adv'&&LOCKABLE.includes(k);let lb=null;
+      if(lockable){row.classList.add('lk');lb=document.createElement('button');lb.type='button';lb.className='lkb';lb.id='lk_'+k;
+        const upd=()=>{const on=LOCKS.has(k);lb.classList.toggle('on',on);lb.textContent=on?'🔒':'A';lb.title=tr(on?'lkOn':'lkOff');inp.classList.toggle('autoval',!on);if(!on&&M&&M.P)inp.value=M.P[k]};
+        lb.onclick=()=>{if(LOCKS.has(k))LOCKS.delete(k);else{LOCKS.add(k);if(M&&M.P)P[k]=M.P[k];inp.value=P[k]}saveLocks();save();upd();schedule()};row.appendChild(lb);inp._upd=upd;upd()}
+      row.appendChild(inp);groups[g].appendChild(row);
+      inp.addEventListener(a==='cb'||a==='sel'?'change':'input',()=>{if(a==='cb')P[k]=inp.checked;else if(a==='sel'||a==='text')P[k]=inp.value;else{const v=parseFloat(inp.value);if(!isFinite(v))return;P[k]=Math.max(a,Math.min(b,v))}
+        if(lockable&&!LOCKS.has(k)){LOCKS.add(k);saveLocks();inp._upd()}
+        if(['k','play','lc'].includes(k)&&P.mat!=='custom'){P.mat='custom';const ms=$('p_mat');if(ms)ms.value='custom'}
+        save();if(k==='mat'&&MODE==='auto')buildControls();schedule()})}
+    document.querySelectorAll('#modeSw button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('presetWrap').style.display=MODE==='auto'?'none':'';
     const ps=$('preset');ps.innerHTML='';for(const v of['',...Object.keys(PRESETS)]){const o=document.createElement('option');o.value=v;o.textContent=tr('o_preset_'+v);ps.appendChild(o)}}
   function applyLang(){document.documentElement.lang=LANG;$('lang').value=LANG;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));buildControls()}
   let tmr=null;const schedule=()=>{clearTimeout(tmr);tmr=setTimeout(run,140)};
-  function run(){M=build(P);SC=M.fatal?null:buildScene(M);render();renderInfo();$('bPng').disabled=!!M.fatal;const z=$('bZip');z.classList.toggle('off',!!M.fatal);z.textContent=tr(M.blocked?'bZipT':'bZip');z.download=base()+'.zip'}
+  function run(){M=solve(P,MODE==='auto'?[]:[...LOCKS]);for(const k of LOCKABLE){const i=$('p_'+k);if(i&&i._upd&&document.activeElement!==i)i._upd()}SC=M.fatal?null:buildScene(M);render();renderInfo();$('bPng').disabled=!!M.fatal;const z=$('bZip');z.classList.toggle('off',!!M.fatal);z.textContent=tr(M.blocked?'bZipT':'bZip');z.download=base()+'.zip'}
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pth=(pts,cl)=>'M'+pts.map(p=>p[0].toFixed(3)+' '+(-p[1]).toFixed(3)).join('L')+(cl?'Z':'');
   const ENGC=['#000000','#555555','#aaaaaa'];
+  function sheetsSVG(arr,labels,prod){const P_=M.P,bw=P_.bedW,bh=P_.bedH,gp=Math.max(25,bw*0.08);let s='',x=0;
+    if(!arr.length)return{s:`<text x="0" y="-20" font-size="12" fill="#c62828">${esc(tr('noSheet'))}</text>`,b:{x0:0,y0:0,x1:200,y1:40}};
+    arr.forEach((S,i)=>{const o=sheetSVG(S,labels);s+=`<g transform="translate(${x},0)"><rect x="0" y="${-bh}" width="${bw}" height="${bh}" fill="none" stroke="#9e9e9e" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>${o.s}<text x="0" y="${-bh-16}" font-size="${Math.max(7,bw/40)}" font-weight="700" fill="#5d4037">${esc(tr('sheetN',{i:i+1,n:arr.length}))}${S.deg?' · '+esc(tr('wDiag',{a:f1(S.deg)})):''}</text></g>`;x+=bw+gp});
+    if(prod&&M.nofit&&M.nofit.length)s+=`<text x="0" y="24" font-size="${Math.max(7,bw/40)}" fill="#c62828">${esc(M.nofit.map(n=>tr('mNoFit',{part:tr(n.key),w:f1(n.w),h:f1(n.h),bw:f1(bw),bh:f1(bh)})).join(' '))}</text>`;
+    return{s,b:{x0:0,y0:-30,x1:x-gp,y1:bh+30}}}
   function sheetSVG(S,labels){let s=`<rect x="0" y="${-S.H}" width="${S.W}" height="${S.H}" fill="#fbf7f0" stroke="#c9b9a3" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
     for(const[L,col]of[['i','#0000ff'],['o','#ff0000']]){s+=`<g fill="none" stroke="${col}" stroke-width="1">`;for(const c of S.cut.filter(c=>c.L===L))s+=`<path d="${pth(c.pts,c.closed)}" vector-effect="non-scaling-stroke"/>`;s+='</g>'}
     for(const lv of[1,2,3]){const ls=S.eng.filter(e=>e.lvl===lv);if(ls.length)s+=`<path d="${ls.map(l=>pth(l.pts,true)).join('')}" fill="${ENGC[lv-1]}" fill-rule="evenodd" opacity=".85"/>`}
     if(labels)for(const p of S.placed){if(p.parent)continue;const b=bbox(p.c.find(c=>c.k==='outer').pts),nm=tr(p.key),fs=Math.max(2.5,Math.min(8,S.W/50,(b.x1-b.x0)/(nm.length*0.6)));s+=`<text x="${(b.x0+b.x1)/2}" y="${-b.y0-fs*0.6}" font-size="${fs}" text-anchor="middle" fill="#8a6b4a" opacity=".85">${esc(nm)}</text>`}
     s+=`<text x="0" y="${-S.H-4}" font-size="6" fill="#7a6a5a">${f1(S.W)} × ${f1(S.H)} mm</text>`;return{s,b:{x0:0,y0:0,x1:S.W,y1:S.H+10}}}
+  function renderAdj(){const box=$('adjBox');if(!box)return;if(!M||M.fatal){box.innerHTML='';return}const P_=M.P,li=[];
+    for(const a of M.adj||[])li.push(tr(a.k,a.p));
+    const auto=LOCKABLE.filter(k=>!(M.locks||[]).includes(k)),lk=(M.locks||[]);
+    li.push(tr('adjAuto',{list:auto.map(k=>tr(k)+' '+P_[k]).join(' · ')}));if(lk.length)li.push(tr('adjLocked',{list:lk.map(k=>tr(k)+' '+P_[k]).join(' · ')}));
+    li.push(tr(MATS[P_.mat]?'adjMat':'adjMatC',{m:tr('o_mat_'+P_.mat),k:f2(P_.k),pl:f2(P_.play),lc:f2(P_.lc)}));
+    box.innerHTML=`<b>${esc(tr('hAdj'))}</b><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
   function asmSVG(){const P_=M.P,T=P_.T,W=P_.W,L=P_.L;let s='';
     s+=`<path d="${pth(M.L0,true)}" fill="#f3e3c8" stroke="#8a6b4a" vector-effect="non-scaling-stroke"/>`;
     s+=`<path d="${pth(M.Lout,true)}${pth(M.Lin,true)}" fill="#d9b27a" fill-rule="evenodd" stroke="#8a5a2b" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;
@@ -1130,7 +1222,7 @@ if(typeof document!=='undefined'){
     if(M.fatal){svg.style.display='block';cv.style.display='none';svg.innerHTML=`<text x="10" y="30" fill="#c62828" font-size="14">${esc(tr('mGeom',{why:tr(M.fatal)}))}</text>`;svg.setAttribute('viewBox','0 0 600 300');return}
     $('partsView').style.display=tab==='parts'?'block':'none';if(tab==='parts'){svg.style.display='none';$('partsView').innerHTML=partsHTML();return}
     if(is3){draw3d();return}
-    let out;if(tab==='asm')out=asmSVG();else if(tab==='lay')out=sheetSVG(M.sheet,true);else if(tab==='tst')out=sheetSVG(M.tests,true);else out=sheetSVG(M.samples,true);
+    let out;if(tab==='asm')out=asmSVG();else if(tab==='lay')out=sheetsSVG(M.sheets,true,true);else if(tab==='tst')out=sheetsSVG(M.tests,true,false);else out=sheetsSVG(M.samples,true,false);
     svg.innerHTML=out.s;const b=out.b,key=tab+'|'+Math.round(b.x1-b.x0)+'|'+Math.round(b.y1-b.y0);if(!vb||key!==lastKey)fit(b);lastKey=key;svg._b=b;setVB()}
   function fit(b){const pad=10;vb={x:b.x0-pad,y:-b.y1-pad,w:b.x1-b.x0+2*pad,h:b.y1-b.y0+2*pad}}
   const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -1155,26 +1247,27 @@ if(typeof document!=='undefined'){
   window.addEventListener('resize',()=>{if(tab==='3d')draw3d()});
   $('open3d').addEventListener('input',e=>{cam.open=+e.target.value;draw3d()});
   $('bPng').onclick=()=>{const c=document.createElement('canvas');c.width=2000;c.height=1500;render3D(c.getContext('2d'),2000,1500,SC,cam);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=base()+'_mockup.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)},'image/png')};
-  function partsHTML(){const rows=(S)=>{const m=new Map();for(const p of S.placed){const b=bbox(p.c.find(c=>c.k==='outer').pts),k=p.key,sz=f1(b.x1-b.x0)+' × '+f1(b.y1-b.y0);const e=m.get(k+sz);if(e)e.n++;else m.set(k+sz,{k,sz,n:1})}
+  function partsHTML(){const rowsOne=(S)=>{const m=new Map();for(const p of S.placed){const o=p.c.find(c=>c.k==='outer').pts,b=bbox(p.rot?rotPts(o,-p.rot):o),k=p.key,sz=f1(b.x1-b.x0)+' × '+f1(b.y1-b.y0);const e=m.get(k+sz);if(e)e.n++;else m.set(k+sz,{k,sz,n:1})}
       return[...m.values()].map(r=>`<tr><td>${esc(tr(r.k))}</td><td>${r.n}</td><td>${r.sz}</td></tr>`).join('')};
+    const rows=arr=>arr.map((S,i)=>`<tr><th colspan="3" style="text-align:left">${esc(tr('sheetN',{i:i+1,n:arr.length}))} · ${f1(S.W)} × ${f1(S.H)} mm${S.deg?' · '+esc(tr('wDiag',{a:f1(S.deg)})):''}</th></tr>`+rowsOne(S)).join('');
     const head=`<tr><th>${esc(tr('colPart'))}</th><th>${esc(tr('colQty'))}</th><th>${esc(tr('colSize'))}</th></tr>`;
-    return `<h3>${esc(tr('hParts'))}</h3><table class="plist">${head}${rows(M.sheet)}</table><h3>${esc(tr('tTests'))}</h3><p class="note">${esc(tr('bendNote'))}</p><table class="plist">${head}${rows(M.tests)}</table>
+    return `<h3>${esc(tr('hParts'))}</h3><table class="plist">${head}${rows(M.sheets)}</table><h3>${esc(tr('tTests'))}</h3><p class="note">${esc(tr('bendNote'))}</p><table class="plist">${head}${rows(M.tests)}</table>
       <h3>${esc(tr('hAsm'))}</h3><ol>${['asm1','asm2',M.one?'asm3':null,M.one?'asm4':null,'asm5','asm6'].filter(Boolean).map(k=>`<li>${esc(tr(k))}</li>`).join('')}</ol>`}
-  function renderInfo(){const ul=$('checks'),t=$('info');ul.innerHTML='';{const li=document.createElement('li');li.className=(M.blocked?'err':'ok')+' banner';li.textContent=tr(M.blocked?'mBlocked':'mOK');ul.appendChild(li)}
+  function renderInfo(){const ul=$('checks'),t=$('info');ul.innerHTML='';{const li=document.createElement('li');li.className=(M.blocked?'err':'ok')+' banner';li.textContent=tr(M.blocked?'mBlocked':'mOK');ul.appendChild(li)}renderAdj();
     const order={err:0,warn:1,ok:2,info:3};[...M.checks].sort((a,b)=>order[a.lv]-order[b.lv]).forEach(c=>{const li=document.createElement('li');li.className=c.lv;li.textContent=tr(c.k,c.p);ul.appendChild(li)});
     $('smpNote').textContent=tab==='smp'?tr('smpNote'):tab==='tst'?tr('bendNote'):'';if(M.fatal){t.innerHTML='';return}
     const P_=M.P,rows=[['iInner',f1(M.hw)+' mm'],['iStrip',(M.stripSize?f1(M.stripSize[0])+' × '+f1(M.stripSize[1]):'—')+' mm'+(M.one?' (1)':' (2)')],['iTabs',M.tabs.length],['iHinge',M.cols],['iSlit',f1(M.Le)+' mm'],
-      ['iRad',f1(M.rad.t)+' / '+f1(M.rad.n)+' / '+f1(M.rad.l)+' mm'],['iDeco',M.deco.length],['iHeightEmb',M.emb?f1(P_.H+P_.T)+' mm':'—'],['iSheet',f1(M.sheet.W)+' × '+f1(M.sheet.H)+' mm'],['iParts',M.sheet.placed.length],['iSSheet',f1(M.samples.W)+' × '+f1(M.samples.H)+' mm']];
+      ['iRad',f1(M.rad.t)+' / '+f1(M.rad.n)+' / '+f1(M.rad.l)+' mm'],['iDeco',M.deco.length],['iHeightEmb',M.emb?f1(P_.H+P_.T)+' mm':'—'],['iSheet',M.sheets.length+' × ('+M.sheets.map(S=>f1(S.W)+' × '+f1(S.H)).join(' · ')+') mm'],['iParts',M.sheets.reduce((a,S)=>a+S.placed.length,0)],['iSSheet',M.samples.map(S=>f1(S.W)+' × '+f1(S.H)).join(' · ')+' mm']];
     t.innerHTML=rows.map(([k,v],i)=>`<tr><td>${i===0?'<b>':''}${esc(tr(k))}${i===0?'</b>':''}</td><td>${v}</td></tr>`).join('')}
   function download(name,text,mime){const b=new Blob([text],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
   const base=()=>`heart-box_W${P.W}_L${P.L}_H${P.H}_T${P.T}`;
   let zipURL=null;
   $('bZip').addEventListener('click',e=>{if(!M||M.fatal){e.preventDefault();return}if(zipURL)URL.revokeObjectURL(zipURL);zipURL=URL.createObjectURL(makeZip(zipFiles(M,base())));const z=$('bZip');z.href=zipURL;z.download=base()+'.zip'});
   document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;try{localStorage.setItem('heartbox.mode',MODE)}catch(e){}buildControls()});
-  $('bReset').onclick=()=>{P={...DEFAULTS};save();buildControls();vb=null;run()};
-  $('bSaveCfg').onclick=()=>download(base()+'_settings.json',JSON.stringify({heartBox:2,...P},null,1),'application/json');
+  $('bReset').onclick=()=>{P={...DEFAULTS};LOCKS.clear();saveLocks();save();buildControls();vb=null;run()};
+  $('bSaveCfg').onclick=()=>download(base()+'_settings.json',JSON.stringify({heartBox:3,...P,locks:[...LOCKS],mode:MODE},null,1),'application/json');
   $('bLoadCfg').onclick=()=>$('cfgFile').click();
-  $('cfgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);for(const k in DEFAULTS)if(k in s&&typeof s[k]===typeof DEFAULTS[k])P[k]=s[k];save();buildControls();run()}catch(err){alert('JSON?')}};r.readAsText(f);e.target.value=''};
+  $('cfgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);for(const k in DEFAULTS)if(validVal(k,s[k]))P[k]=s[k];if(Array.isArray(s.locks)){LOCKS=new Set(s.locks.filter(k=>LOCKABLE.includes(k)));saveLocks()}else if(s.heartBox===2){LOCKS=new Set(LOCKABLE.filter(k=>k in s));saveLocks()}save();buildControls();run()}catch(err){alert('JSON?')}};r.readAsText(f);e.target.value=''};
   $('preset').onchange=e=>{const v=e.target.value;if(!v)return;Object.assign(P,PRESETS[v]);save();buildControls();run()};
   $('lang').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('cncwm_lang',LANG)}catch(err){}applyLang();run()};
   document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',x===b));vb=null;render();renderInfo()});
@@ -1199,7 +1292,7 @@ if(typeof document!=='undefined'){
   if(typeof FontFace!=='undefined'){Promise.all(EMB_FONTS.map(([fam,ur,b64])=>{const ff=new FontFace(fam,'url(data:font/woff2;base64,'+b64+')',{unicodeRange:ur});document.fonts.add(ff);return ff.load()})).then(()=>{FONTS_READY=1;engrCache.clear();textCache.clear();run()}).catch(()=>{})}
   try{const u=localStorage.getItem('heartbox.img');if(u){IMG.fromPad=localStorage.getItem('heartbox.imgPad')==='1';setImage(u,false)}}catch(e){}
   document.querySelector('.tabs button[data-tab="3d"]').classList.add('on');run();
-}else if(typeof module!=='undefined'){module.exports={build,DEFAULTS,PRESETS,toSVG,toDXF,toAI,makeZip,zipFiles,tr,buildScene}}
+}else if(typeof module!=='undefined'){module.exports={build,solve,autoValues,layoutSheets,LOCKABLE,MATS,DEFAULTS,PRESETS,toSVG,toDXF,toAI,makeZip,zipFiles,tr,buildScene}}
 
 </script>
 </body>
